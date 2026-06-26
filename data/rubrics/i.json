@@ -1,0 +1,96 @@
+{
+  "dimension_id": "i",
+  "name": "Creative Ideas",
+  "weight": 6,
+  "pw_context": "This dimension is generative, not evaluative — it surfaces specific adoptable ideas from a comparator page. The comparator should ideally be a product that is: (a) in the same supplement category, (b) performing better by review count or Wilson Score, and (c) from a brand whose copy can be compared meaningfully. Good comparators for PW greens: AG1, Ritual Daily Greens, Huel Daily Greens. If no comparator is provided, return a stub in the current prototype; v2 can fall back to benchmark competitor patterns. Never return a generic 'consider adding lifestyle imagery' recommendation — every idea must be named, sourced, and immediately actionable.",
+  "data_dependency": "Requires --compare URL. Without it: return stub with score 0 and explanation. The stub should still name potential comparators a marketer could use.",
+  "criteria": [
+    {
+      "criterion": "Structural elements present on comparator page but absent on target page",
+      "type": "qualitative",
+      "points": 3,
+      "assessment": "Compare h2s, has_faq, has_video, schema_types, subscription_available, word_count between target and comparator. For each gap, name the specific element, describe what it looks like on the comparator, and state why it would apply to this product. Example output: 'AG1 uses a sticky subscription CTA with saving amount visible at all scroll depths — AI Greens offers subscription but the saving amount is not surfaced on the PDP at all.'",
+      "evidence_source": [
+        "comparator_data",
+        "page_data",
+        "image_urls",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "confidence_cap": 0.75,
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Messaging angles the comparator uses that are absent but applicable to this product",
+      "type": "qualitative",
+      "points": 3,
+      "assessment": "Compare benefit language, objection handling, and positioning in body_text of both pages. Look for: ingredient transparency format (Ritual), institutional credibility format (AG1), taste reframing, clean-label messaging, sourcing story. For each angle: name the comparator's approach, quote it where possible, describe the equivalent PW has available but is not using.",
+      "evidence_source": [
+        "comparator_data",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.75,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Social proof tactics on comparator absent from target page",
+      "type": "qualitative",
+      "points": 2,
+      "assessment": "Compare review display, trust badges, expert credentials, press mentions between pages. Note: if the comparator is AG1, observe that AG1 uses NO user ratings — institutional credibility only. This is a deliberate design decision worth discussing, not just a structural gap to fill.",
+      "evidence_source": [
+        "comparator_data",
+        "page_data",
+        "review_analysis"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.75,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Conversion mechanics on comparator absent from target page",
+      "type": "qualitative",
+      "points": 2,
+      "assessment": "Compare subscription visibility, cost-per-serving display, guarantee placement, bundle offers, money-back window. Each absent mechanic should be described as a specific implementable change: not 'add subscription saving' but 'display [X]% subscription saving with the per-serving price calculation immediately below the product title and CTA, as AG1 does above the fold'.",
+      "evidence_source": [
+        "comparator_data",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.75,
+      "deterministic_candidate": false
+    }
+  ],
+  "output_format": "A 'steal these ideas' list. Every item must include: (1) the idea name, (2) the source (which comparator, which section), (3) a direct quote or description of how it appears there, (4) the equivalent PW asset or content that exists and could be used to implement it, (5) estimated effort (low/medium/high).",
+  "benchmark_note": "This dimension should produce the most immediately actionable recommendations in the report. If the output is generic ('add more images', 'improve CTAs'), the analysis has not gone far enough. A good output names specifics: 'Ritual's ingredient page format shows each ingredient with: name, source country, dose, why this amount — AI Greens has the ingredients but not the story behind them. PW's CPO has already articulated the rationale (360 Innovation framework) — it just needs to be adapted to the product page format.'",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  },
+  "fallback_policy": "If no comparator URL is supplied, the current prototype returns a zero-score stub. Recommended v2 behaviour: use competitor_patterns from data/benchmarks/dtc_supplement.json as fallback inspiration, clearly labelled as benchmark-derived rather than page-compared."
+}

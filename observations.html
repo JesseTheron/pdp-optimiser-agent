@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Observations — The Protein Works PDP Audit</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f9fafb;
+    color: #1e293b;
+    line-height: 1.65;
+    font-size: 14px;
+  }
+
+  header {
+    background: #0a0f1e;
+    padding: 40px 60px 36px;
+    border-bottom: 3px solid #f0c040;
+  }
+
+  header .label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f0c040;
+    margin-bottom: 10px;
+  }
+
+  header h1 { font-size: 26px; font-weight: 700; color: #fff; }
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .observation {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+
+  .obs-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .obs-number {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #f0c040;
+    background: #0a0f1e;
+    padding: 2px 7px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .obs-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    flex: 1;
+  }
+
+  .obs-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .tag-trust { background: #fef3c7; color: #92400e; }
+  .tag-copy  { background: #ede9fe; color: #5b21b6; }
+  .tag-ux    { background: #e0f2fe; color: #075985; }
+  .tag-strategy { background: #f0fdf4; color: #166534; }
+
+  .obs-body { padding: 16px 20px 20px; }
+
+  .obs-body p { color: #334155; margin-bottom: 10px; }
+  .obs-body p:last-child { margin-bottom: 0; }
+
+  .obs-img {
+    width: 100%;
+    border-radius: 4px;
+    margin: 12px 0;
+    border: 1px solid #e2e8f0;
+    display: block;
+  }
+
+  .img-placeholder {
+    background: #f1f5f9;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 4px;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 12px 0;
+  }
+
+  .evidence {
+    background: #f8fafc;
+    border-left: 3px solid #cbd5e1;
+    padding: 8px 12px;
+    margin: 10px 0;
+    color: #475569;
+    font-style: italic;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .direction {
+    background: #f0fdf4;
+    border-left: 3px solid #86efac;
+    padding: 8px 12px;
+    margin: 10px 0;
+    color: #166534;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .risk-note {
+    background: #fef2f2;
+    border-left: 3px solid #fca5a5;
+    padding: 8px 12px;
+    margin: 10px 0;
+    color: #991b1b;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .competitor {
+    background: #eff6ff;
+    border-left: 3px solid #93c5fd;
+    padding: 8px 12px;
+    margin: 10px 0;
+    color: #1e40af;
+    border-radius: 0 4px 4px 0;
+  }
+
+  strong { color: #0f172a; }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="label">Appendix — The Protein Works PDP Audit</div>
+  <h1>Website Observations</h1>
+</header>
+
+<div class="container">
+
+  <p style="color:#475569;margin-bottom:28px;font-size:14px;line-height:1.7;">I wrote these impressions down as I was navigating through the site — first-pass observations before the tool ran, so the system's output could be checked against what a human noticed on the same journey. This would of course be replaced by the brand teams guidleines, but thought to share for interest sake.</p>
+
+  <!-- 1 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">01</span>
+      <span class="obs-title">"The Best Shakes on the Planet" — with no proof</span>
+      <span class="obs-tag tag-copy">Copy</span>
+    </div>
+    <div class="obs-body">
+      <p>It's a bold claim — and there's nothing anywhere on the page to back it up. No award, no independent test, no "as voted by our community." Shoppers who've been burned by supplement marketing before will notice. Under UK advertising rules, "best" claims need something to stand behind them.</p>
+      <div class="evidence">"The Best Shakes on the Planet." — packaging, hero copy, and product bags across the catalogue</div>
+      <div class="direction"><strong>Direction:</strong> test a specific claim — "made entirely in our own Liverpool facility" — against the current hero line on one product. See which one converts better.</div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">02</span>
+      <span class="obs-title">The biggest trust differentiator is buried</span>
+      <span class="obs-tag tag-trust">Trust</span>
+    </div>
+    <div class="obs-body">
+      <p>PW makes everything in their own Liverpool facility — most competitors don't, they just buy in bulk and rebadge it. There are great factory videos on the site showing exactly this. But none of it appears on the product pages, where a new customer deciding whether to spend £40 would find it most reassuring.</p>
+      <div class="competitor"><strong>Comparison:</strong> MyProtein leads with "Made in the UK." AG1 leads with a full ingredient breakdown above the fold. Both lead with specifics, not big claims.</div>
+      <div class="direction"><strong>Direction:</strong> test a simple three-point strip below the add-to-cart button — own factory, in-house nutrition team, B Corp certified. Bring the factory video into the image gallery rather than leaving it buried in About.</div>
+    </div>
+  </div>
+
+  <!-- 3 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">03</span>
+      <span class="obs-title">Low-review products — showing the rating hurts more than it helps</span>
+      <span class="obs-tag tag-trust">Trust</span>
+    </div>
+    <div class="obs-body">
+      <p>Some products show a star rating with very few reviews. The problem: when there aren't many reviews, a low average doesn't read as "early days" — it reads as "people didn't like it." A 3★ from 26 people can put a shopper off faster than no rating at all.</p>
+      <div class="risk-note">A 3★ from 26 reviews is the loudest thing on that page — it drowns out everything else.</div>
+      <div class="competitor"><strong>Comparison:</strong> AG1 shows no star rating at all on the product page. Ritual uses a "join X members" line instead.</div>
+      <div class="direction"><strong>Direction:</strong> hide the rating on products with fewer than 50 reviews. Replace with a "new" badge or just leave it clean. Test it on one product and see if it changes things.</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">04</span>
+      <span class="obs-title">Review trajectory — an untold improvement story</span>
+      <span class="obs-tag tag-trust">Trust</span>
+    </div>
+    <div class="obs-body">
+      <p>Looking at Clear Vegan Protein's review pages 2 and 3, most are 1★ and 2★. But recent reviews on page 1 are much more positive — people mention better taste and texture. That suggests PW changed the recipe based on feedback. If they did, that's a great story. Right now it's invisible, and all a new shopper sees is a 3★ average.</p>
+      <div class="direction"><strong>Direction:</strong> if PW did update the recipe, just say it — "we reformulated this in [year] based on your feedback." That flips a weakness into something worth being proud of.</div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">05</span>
+      <span class="obs-title">PDP layout — between two strategies, committed to neither</span>
+      <span class="obs-tag tag-strategy">Strategy</span>
+    </div>
+    <div class="obs-body">
+      <p>There are two ways to build a product page. <strong>The Amazon way:</strong> image, price, bullet points, reviews, buy button. Fast and functional for shoppers who already know what they want. <strong>The Apple way:</strong> tell the story first, build desire section by section, ask for the sale at the end. Better for premium products where the buyer needs to be convinced.</p>
+      <p>PW's pages do both at once — they open like Amazon, shift into storytelling, then go back to feature tables and reviews. It's a bit of a mixed message and doesn't fully serve either type of shopper.</p>
+      <div class="competitor"><strong>Comparison:</strong> AG1's whole page builds the case before it asks for money. No star rating. Every section earns the next scroll.</div>
+      <div class="direction"><strong>Direction:</strong> test a story-first layout on one premium product. The bet is that it sells more even if fewer people make it to the buy button — because the ones who do are more convinced.</div>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">06</span>
+      <span class="obs-title">Visual differentiation — every product looks the same</span>
+      <span class="obs-tag tag-ux">Visual</span>
+    </div>
+    <div class="obs-body">
+      <p>Browse the food and supplement range and almost every product looks the same — black bag, gold branding, straight-on white background. It's consistent, but when everything looks identical, the only thing left to compare is price. That's not a great position for a premium brand.</p>
+      <div class="competitor"><strong>Comparison:</strong> Huel colour-codes by product type. Ritual photographs actual ingredients. AG1's green canister is instantly recognisable.</div>
+      <div class="direction"><strong>Direction:</strong> add context shots to the gallery — greens with actual greens, a protein shake in a post-workout setting. Doesn't replace the pack shot, just gives each product its own feel.</div>
+    </div>
+  </div>
+
+  <!-- 7 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">07</span>
+      <span class="obs-title">The quiz — buried entry point to a valuable tool</span>
+      <span class="obs-tag tag-ux">UX</span>
+    </div>
+    <div class="obs-body">
+      <p>PW has a product recommendation quiz — visible on Amazon, findable on the website — but it's not obvious from the main navigation or product pages. And when you finish it on the site, you have to give your email before you see the result. That's a lot of friction at exactly the moment someone is most interested.</p>
+      <div class="direction"><strong>Direction:</strong> split it into two things: a quick free tool ("what's right for me?") that gives an instant answer with no email needed — like Apple's iPhone comparison widget — and the full quiz as a deeper, more personal experience where sharing your email unlocks a 30-day plan. Help first, ask later.</div>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <div class="observation">
+    <div class="obs-header">
+      <span class="obs-number">08</span>
+      <span class="obs-title">The human story — in the blog, absent from PDPs</span>
+      <span class="obs-tag tag-strategy">Strategy</span>
+    </div>
+    <div class="obs-body">
+      <p>The Locker Room blog has great content — the team talking about how they sourced ingredients, why they made formulation decisions, what goes into making the products. None of it reaches the product pages. Someone landing on AI Greens for the first time would have no idea there's a real team behind it with real expertise, unless they go looking.</p>
+      <div class="competitor"><strong>Comparison:</strong> Huel features their founder in product storytelling. AG1 names the formulation team on the product page itself.</div>
+      <div class="direction"><strong>Direction:</strong> add a one-liner on PDPs — "formulated by [name], our Head of Nutrition" — linking to the relevant blog post. Small change, big signal that there are real people behind the product.</div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Research observations compiled as part of PW PDP Optimisation Agent submission · Jesse Theron · 2026
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1479 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PW PDP Optimisation Agent — Submission</title>
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --gold: #f0c040;
+    --gold-light: #fef3c7;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --card: #f8fafc;
+    --red: #dc2626;
+    --amber: #d97706;
+    --green: #16a34a;
+    --blue: #2563eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--text);
+    background: #fff;
+  }
+  /* Layout */
+  .layout { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 240px;
+    min-width: 240px;
+    background: var(--navy);
+    padding: 32px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-logo {
+    padding: 0 24px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 16px;
+  }
+  .sidebar-logo span {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .sidebar-logo .brand { font-size: 14px; color: #fff; margin-top: 4px; }
+  .sidebar nav a {
+    display: block;
+    padding: 8px 24px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: color 0.15s;
+  }
+  .sidebar nav a:hover, .sidebar nav a.active { color: var(--gold); }
+  .sidebar nav .section-label {
+    padding: 16px 24px 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+  }
+  .main { flex: 1; max-width: 820px; padding: 0 64px 80px; }
+  /* Hero */
+  .hero {
+    background: var(--navy);
+    color: #fff;
+    padding: 56px 64px;
+    margin-bottom: 64px;
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .hero h1 { font-size: 32px; font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+  .hero .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+  .summary-card { }
+  .summary-card .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .summary-card p { font-size: 14px; color: rgba(255,255,255,0.8); line-height: 1.5; }
+  /* Section */
+  section { margin-bottom: 64px; padding-top: 24px; }
+  .section-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+  h3 { font-size: 17px; font-weight: 600; color: var(--navy); margin: 28px 0 10px; }
+  h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin: 20px 0 8px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .component-breakdown h4 { font-size: 15px; font-weight: 700; color: #0a0f1e; background: #f8fafc; border-left: 4px solid #f0c040; padding: 9px 14px; margin: 32px 0 12px; border-radius: 0 5px 5px 0; text-transform: none; letter-spacing: 0; }
+  p { margin-bottom: 14px; }
+  ul, ol { padding-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  /* Code */
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 20px 24px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 16px 0 20px;
+  }
+  code {
+    font-family: "SF Mono", "Fira Code", monospace;
+    font-size: 13px;
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #1e293b;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .key { color: #7dd3fc; }
+  .str { color: #86efac; }
+  .cmt { color: #64748b; font-style: italic; }
+  .kw { color: #f0c040; }
+  /* Callout */
+  .callout {
+    border-left: 3px solid var(--gold);
+    background: var(--gold-light);
+    padding: 14px 20px;
+    border-radius: 0 6px 6px 0;
+    margin: 20px 0;
+    font-size: 14px;
+  }
+  .callout.red { border-color: var(--red); background: #fef2f2; }
+  .callout.blue { border-color: var(--blue); background: #eff6ff; }
+  .callout strong { display: block; margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  /* Table */
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+  th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--card); }
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-gold { background: var(--gold); color: var(--navy); }
+  .badge-red { background: #fef2f2; color: var(--red); border: 1px solid #fca5a5; }
+  .badge-green { background: #f0fdf4; color: var(--green); border: 1px solid #86efac; }
+  .badge-amber { background: #fffbeb; color: var(--amber); border: 1px solid #fcd34d; }
+  .badge-blue { background: #eff6ff; color: var(--blue); border: 1px solid #93c5fd; }
+  /* Architecture diagram */
+  .diagram { margin: 24px 0; overflow-x: auto; }
+  /* Tier cards */
+  .tier-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .tier-card { border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+  .tier-card.p1 { border-top: 3px solid var(--green); }
+  .tier-card.p2 { border-top: 3px solid var(--amber); }
+  .tier-card.p3 { border-top: 3px solid var(--red); }
+  .tier-card .tier-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .tier-card.p1 .tier-label { color: var(--green); }
+  .tier-card.p2 .tier-label { color: var(--amber); }
+  .tier-card.p3 .tier-label { color: var(--red); }
+  .tier-card h3 { margin-top: 0; font-size: 15px; }
+  .tier-card p { font-size: 13px; color: var(--muted); margin-bottom: 0; }
+  /* Footnote */
+  .footnote { font-size: 13px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 24px; }
+  /* Risk table */
+  .risk-high { color: var(--red); font-weight: 600; }
+  .risk-medium { color: var(--amber); font-weight: 600; }
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .hero { padding: 40px 24px; }
+    .main { padding: 0 24px 60px; }
+    .hero .summary-grid { grid-template-columns: 1fr; }
+    .tier-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Collapsible component breakdown */
+  .component-breakdown details {
+    border-left: 3px solid #f0c040;
+    margin-bottom: 12px;
+    background: rgba(255,255,255,0.03);
+  }
+  .component-breakdown details summary {
+    cursor: pointer;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #f0c040;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+  }
+  .component-breakdown details summary::-webkit-details-marker { display: none; }
+  .component-breakdown details summary::before {
+    content: '▼';
+    font-size: 11px;
+    color: #f0c040;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .component-breakdown details[open] summary::before {
+    transform: rotate(0deg);
+  }
+  .component-breakdown details:not([open]) summary::before {
+    transform: rotate(-90deg);
+  }
+  .component-breakdown details .detail-body {
+    padding: 4px 16px 12px 16px;
+  }
+  .component-breakdown details .detail-body table {
+    margin-top: 8px;
+  }
+
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span>Submission</span>
+    <div class="brand">PW PDP Agent</div>
+  </div>
+  <nav>
+    <div class="section-label">Overview</div>
+    <a href="#summary">One-Page Summary</a>
+    <div class="section-label">Deliverables</div>
+    <a href="#d1">1. System Design</a>
+    <a href="#d2">2. Example Inputs</a>
+    <a href="#d3">3. Prompt Logic</a>
+    <a href="#d4">4. Example Output</a>
+    <a href="#d5">5. Human Approval</a>
+    <a href="#d6">6. Risks &amp; Failure Modes</a>
+    <a href="#d7">7. Measuring Success</a>
+    <a href="#d8">8. First 30 Days</a>
+    <div class="section-label">Appendix</div>
+    <a href="#run">Running the Tool</a>
+    <a href="https://cro.jessetheron.com" target="_blank">Live Dashboard ↑</a>
+    <a href="https://github.com/JesseTheron/pdp-optimiser-agent" target="_blank">GitHub Repo ↑</a>
+    <a href="/protein-works/observations" target="_blank">Website Observations ↑</a>
+  </nav>
+</aside>
+
+<!-- Main content -->
+<main class="main">
+
+<!-- Hero / One-page summary -->
+<div class="hero" id="summary">
+  <div class="hero-label">AI Marketing Engineer — Practical Task</div>
+  <h1>PW PDP Optimisation Agent</h1>
+  <p style="color:rgba(255,255,255,0.75);font-size:15px;max-width:620px;">
+    Hi, I'm Jesse — nice to e-meet you! Thanks for taking the time to review my submission. I enjoyed this challenge, it sits right at the intersection of automation, AI and commercial problem-solving, which is exactly the kind of work I love building.
+  </p>
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="label">What I built</div>
+      <p>A repeatable AI workflow: 49-field extractor, compliance gate, 19 deterministic pre-checks, 11 parallel AI analyses, Critic layer, human approval queue, and a feedback loop that improves recommendations over time. Two passive watchers keep compliance rules and rubrics current without manual tracking. </p> <p> Live at <a href="https://cro.jessetheron.com" target="_blank" style="color:var(--gold);">cro.jessetheron.com</a></p>
+    </div>
+    <div class="summary-card">
+      <div class="label">Most valuable finding on AI Greens</div>
+      <p>Prohibited language hidden in plain sight: "keeping you protected all year-round" is disease prevention language with no authorised UK FSA pathway — sitting inside a claim that looks legitimate on a skim. The kind of thing that passes a manual review and fails a regulatory audit. Separately, the page has four trust signal types simultaneously; Baymard research shows exceeding three actively reduces conversion. Two different risk types, one page, one run.</p>
+    </div>
+    <div class="summary-card">
+      <div class="label">What I'd do first if hired</div>
+      <p>Understand what's already in place — analytics, tracking, any existing CRO process. Talk to brand, tech, and marketing leads to agree on tone standards, the connector landscape, and who owns what. Run the tool against the full catalogue, surface compliance risks first, then get the approval workflow live. Connect behavioural data as the first integration — it immediately changes what gets recommended.</p>
+    </div>
+  </div>
+</div>
+
+<!-- D1: System Design -->
+<section id="d1">
+  <div class="section-number">Deliverable 1</div>
+  <h2>Workflow &amp; Agent Design</h2>
+
+  <div class="diagram">
+    <svg viewBox="0 0 760 945" xmlns="http://www.w3.org/2000/svg" style="width:100%;font-family:-apple-system,sans-serif;">
+      <rect width="760" height="945" fill="#f8fafc" rx="8"/>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#94a3b8"/></marker>
+        <marker id="arrowgold" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#f0c040"/></marker>
+        <marker id="arrowblue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#60a5fa"/></marker>
+      </defs>
+
+      <!-- Row 1: Four triggers -->
+      <rect x="10" y="16" width="152" height="44" rx="5" fill="#0a0f1e"/>
+      <text x="86" y="35" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">URL INPUT</text>
+      <text x="86" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">on demand</text>
+
+      <rect x="174" y="16" width="152" height="44" rx="5" fill="#0a0f1e"/>
+      <text x="250" y="35" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">SCHEDULED SCAN</text>
+      <text x="250" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">cron — frequency TBC with team</text>
+
+      <rect x="338" y="16" width="152" height="44" rx="5" fill="#0a0f1e"/>
+      <text x="414" y="35" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">MAGENTO WEBHOOK</text>
+      <text x="414" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">on publish / edit</text>
+
+      <rect x="502" y="16" width="152" height="44" rx="5" fill="#0a0f1e"/>
+      <text x="578" y="35" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">REVIEW THRESHOLD</text>
+      <text x="578" y="50" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">when product crosses N reviews</text>
+
+      <rect x="666" y="16" width="88" height="34" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="710" y="29" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">REG. WATCHER</text>
+      <text x="710" y="40" text-anchor="middle" fill="#64748b" font-size="8">EFSA/FSA alerts</text>
+      <text x="710" y="49" text-anchor="middle" fill="#64748b" font-size="7.5">human-only</text>
+
+      <rect x="666" y="54" width="88" height="34" rx="5" fill="#1e293b" stroke="#475569" stroke-width="1" stroke-dasharray="4,2"/>
+      <text x="710" y="67" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700">CRO WATCHER</text>
+      <text x="710" y="78" text-anchor="middle" fill="#64748b" font-size="8">Baymard · CXL · NNg</text>
+      <text x="710" y="87" text-anchor="middle" fill="#64748b" font-size="7.5">human-only</text>
+
+      <!-- Converge triggers -->
+      <line x1="86" y1="60" x2="86" y2="78" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="250" y1="60" x2="250" y2="78" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="414" y1="60" x2="414" y2="78" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="578" y1="60" x2="578" y2="78" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="86" y1="78" x2="578" y2="78" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="332" y1="78" x2="332" y2="90" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 2: Extractor (centred) -->
+      <rect x="182" y="92" width="300" height="44" rx="5" fill="#1e293b"/>
+      <text x="332" y="113" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Extractor</text>
+      <text x="332" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">page scrape · 49+ fields · claims extracted</text>
+      <line x1="332" y1="136" x2="332" y2="152" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 3: Compliance Gate (immediately after extraction) -->
+      <rect x="172" y="164" width="270" height="44" rx="5" fill="#7f1d1d"/>
+      <text x="307" y="185" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">Compliance Gate</text>
+      <text x="307" y="200" text-anchor="middle" fill="#fca5a5" font-size="10">page claims only · PROHIBITED → HALT</text>
+      <line x1="442" y1="186" x2="494" y2="186" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="494" y="170" width="120" height="36" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+      <text x="554" y="189" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="700">HALT</text>
+      <text x="554" y="201" text-anchor="middle" fill="#dc2626" font-size="9">Regulatory team</text>
+      <line x1="307" y1="208" x2="307" y2="224" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 4: Brand Context+Voice (left) | Data Enrichment (right) — only if compliance passes -->
+      <text x="307" y="218" text-anchor="middle" fill="#64748b" font-size="8" font-style="italic">if compliant - load enrichment</text>
+
+      <rect x="20" y="236" width="220" height="50" rx="5" fill="#1e293b"/>
+      <text x="130" y="256" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Brand Context + Voice</text>
+      <text x="130" y="270" text-anchor="middle" fill="#60a5fa" font-size="9">v1: full inject → v2: per-dimension RAG</text>
+      <text x="130" y="282" text-anchor="middle" fill="#94a3b8" font-size="9">cached · human-approved</text>
+
+      <rect x="258" y="236" width="264" height="50" rx="5" fill="#0f172a" stroke="#334155" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="390" y="254" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="700">DATA ENRICHMENT</text>
+      <text x="390" y="269" text-anchor="middle" fill="#475569" font-size="9">GA4 · Hotjar · Trustpilot API</text>
+      <text x="390" y="281" text-anchor="middle" fill="#475569" font-size="9">Magento · Richpanel · CRM</text>
+
+      <line x1="307" y1="224" x2="130" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="307" y1="224" x2="390" y2="236" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <!-- Merge brand + data enrichment before analysis -->
+      <line x1="130" y1="286" x2="130" y2="304" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="390" y1="286" x2="390" y2="304" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="130" y1="304" x2="390" y2="304" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="307" y1="304" x2="307" y2="314" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 5: Deterministic + 11 Parallel -->
+      <rect x="20" y="326" width="180" height="44" rx="5" fill="#1e293b"/>
+      <text x="110" y="346" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Deterministic Scorer</text>
+      <text x="110" y="361" text-anchor="middle" fill="#94a3b8" font-size="9">16 checks · no API</text>
+
+      <rect x="218" y="326" width="304" height="44" rx="5" fill="#1e293b"/>
+      <text x="370" y="346" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">11 Parallel Dimensions</text>
+      <text x="370" y="361" text-anchor="middle" fill="#94a3b8" font-size="10">a b c d e f g h i j k · ThreadPoolExecutor</text>
+
+      <line x1="307" y1="314" x2="110" y2="326" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="307" y1="314" x2="370" y2="326" stroke="#94a3b8" stroke-width="1.5"/>
+
+      <line x1="110" y1="370" x2="110" y2="388" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="370" y1="370" x2="370" y2="388" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="110" y1="388" x2="370" y2="388" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="307" y1="388" x2="307" y2="396" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Compile + Rank step -->
+      <rect x="172" y="408" width="270" height="34" rx="5" fill="#1e293b"/>
+      <text x="307" y="423" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="600">Compile + Rank</text>
+      <text x="307" y="436" text-anchor="middle" fill="#94a3b8" font-size="9">merge duplicate findings · deduplicate · sort by impact + confidence</text>
+      <line x1="307" y1="442" x2="307" y2="454" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 6: Critic -->
+      <rect x="177" y="471" width="260" height="44" rx="5" fill="#1e293b"/>
+      <text x="307" y="491" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Critic Layer</text>
+      <text x="307" y="506" text-anchor="middle" fill="#94a3b8" font-size="10">fuzzy evidence · contradiction scan</text>
+      <text x="446" y="487" fill="#f59e0b" font-size="8" font-weight="600">⚠ challenged:</text>
+      <text x="446" y="499" fill="#64748b" font-size="8">confidence down - force P2</text>
+      <text x="446" y="511" fill="#64748b" font-size="8">targeted re-run: v2</text>
+      <line x1="307" y1="515" x2="307" y2="529" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 7: Router + Tracker -->
+      <rect x="177" y="541" width="260" height="44" rx="5" fill="#1e293b"/>
+      <text x="307" y="562" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">Router + Tracker</text>
+      <text x="307" y="577" text-anchor="middle" fill="#94a3b8" font-size="10">P1 auto · P2 review · P3 escalate</text>
+
+      <line x1="177" y1="563" x2="78" y2="563" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="6" y="547" width="72" height="32" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
+      <text x="42" y="566" text-anchor="middle" fill="#16a34a" font-size="11" font-weight="700">P1 AUTO</text>
+
+      <line x1="437" y1="563" x2="530" y2="563" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="530" y="547" width="90" height="32" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+      <text x="575" y="562" text-anchor="middle" fill="#d97706" font-size="11" font-weight="700">P2 REVIEW</text>
+      <text x="575" y="574" text-anchor="middle" fill="#d97706" font-size="9">48h SLA</text>
+
+      <line x1="620" y1="563" x2="672" y2="563" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="672" y="547" width="48" height="32" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+      <text x="696" y="562" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">P3</text>
+      <text x="696" y="574" text-anchor="middle" fill="#dc2626" font-size="9">4h SLA</text>
+
+      <line x1="307" y1="585" x2="307" y2="601" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 8: Report + Approval Queue -->
+      <rect x="152" y="613" width="120" height="38" rx="5" fill="#0a0f1e"/>
+      <text x="212" y="631" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">HTML REPORT</text>
+      <text x="212" y="644" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="9">self-contained</text>
+
+      <rect x="290" y="613" width="140" height="38" rx="5" fill="#0a0f1e"/>
+      <text x="360" y="631" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">APPROVAL QUEUE</text>
+      <text x="360" y="644" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="9">marketer reviews each card</text>
+
+      <line x1="360" y1="651" x2="360" y2="671" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <!-- Row 9: Three decision outcomes -->
+      <rect x="80" y="673" width="100" height="34" rx="4" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+      <text x="130" y="688" text-anchor="middle" fill="#16a34a" font-size="10" font-weight="700">ACCEPT</text>
+      <text x="130" y="700" text-anchor="middle" fill="#16a34a" font-size="8">as written</text>
+
+      <rect x="310" y="673" width="100" height="34" rx="4" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+      <text x="360" y="688" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">EDIT</text>
+      <text x="360" y="700" text-anchor="middle" fill="#d97706" font-size="8">then approve</text>
+
+      <rect x="540" y="673" width="100" height="34" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+      <text x="590" y="688" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">REJECT</text>
+      <text x="590" y="700" text-anchor="middle" fill="#dc2626" font-size="8">reason given</text>
+
+      <line x1="360" y1="671" x2="130" y2="673" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="360" y1="671" x2="360" y2="673" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="360" y1="671" x2="590" y2="673" stroke="#94a3b8" stroke-width="1"/>
+
+      <!-- Accept + Edit → Push to PDP -->
+      <line x1="130" y1="707" x2="130" y2="729" stroke="#16a34a" stroke-width="1.5"/>
+      <line x1="360" y1="707" x2="360" y2="729" stroke="#d97706" stroke-width="1.5"/>
+      <line x1="130" y1="729" x2="360" y2="729" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="245" y1="729" x2="245" y2="743" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="152" y="745" width="186" height="34" rx="4" fill="#0a0f1e" stroke="#f0c040" stroke-width="1.5"/>
+      <text x="245" y="760" text-anchor="middle" fill="#f0c040" font-size="10" font-weight="700">PUSH TO PDP</text>
+      <text x="245" y="773" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">v1: clipboard · v2: Magento API</text>
+
+      <!-- Reject → Reason Logged -->
+      <line x1="590" y1="707" x2="590" y2="745" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <rect x="530" y="745" width="120" height="34" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
+      <text x="590" y="760" text-anchor="middle" fill="#dc2626" font-size="9" font-weight="700">REASON LOGGED</text>
+      <text x="590" y="773" text-anchor="middle" fill="#dc2626" font-size="8">feedback_log.json</text>
+
+      <!-- Analytics Log box — captures pushed changes and tracks outcome over time -->
+      <rect x="368" y="741" width="122" height="42" rx="4" fill="#f0f9ff" stroke="#0891b2" stroke-width="1.5"/>
+      <text x="429" y="756" text-anchor="middle" fill="#0e7490" font-size="9" font-weight="700">ANALYTICS LOG</text>
+      <text x="429" y="768" text-anchor="middle" fill="#0891b2" font-size="7.5">baseline · delta · patterns</text>
+      <text x="429" y="779" text-anchor="middle" fill="#0891b2" font-size="7">⏱ T+2w · T+4w · T+8w</text>
+
+      <!-- PUSH TO PDP → Analytics Log (captures baseline on push) -->
+      <line x1="338" y1="758" x2="368" y2="758" stroke="#0891b2" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+      <!-- REASON LOGGED → Analytics Log (rejection patterns also logged) -->
+      <line x1="530" y1="758" x2="490" y2="758" stroke="#0891b2" stroke-width="1" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+
+      <!-- PUSH TO PDP → Improvement Layer (immediate acceptance signal) -->
+      <line x1="245" y1="779" x2="245" y2="799" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowgold)"/>
+      <!-- REASON LOGGED → Improvement Layer (immediate rejection signal) -->
+      <line x1="590" y1="779" x2="590" y2="799" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowgold)"/>
+      <!-- Analytics Log → Improvement Layer (delayed outcome data) -->
+      <line x1="429" y1="783" x2="429" y2="799" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrowgold)"/>
+      <text x="429" y="793" text-anchor="middle" fill="#0891b2" font-size="6.5">outcome data</text>
+
+      <!-- Regulatory team decisions → Improvement Layer (right margin, pink) -->
+      <path d="M614,188 L754,188 L754,819 L640,819" stroke="#fca5a5" stroke-width="1" fill="none" stroke-dasharray="4,2" marker-end="url(#arrowgold)"/>
+      <text x="759" y="545" fill="#fca5a5" font-size="7" transform="rotate(90,759,545)">regulatory decisions → rules</text>
+
+      <!-- IMPROVEMENT LAYER block -->
+      <rect x="60" y="801" width="580" height="46" rx="6" fill="#0f172a" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="5,3"/>
+      <text x="350" y="819" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">IMPROVEMENT LAYER</text>
+      <text x="350" y="832" text-anchor="middle" fill="#94a3b8" font-size="9">collects: few-shot examples · acceptance rates · rubric signals · regulatory decisions · outcome data (T+2w/4w/8w checks)</text>
+      <text x="350" y="844" text-anchor="middle" fill="#64748b" font-size="8">no change goes live automatically — all updates validated before propagating</text>
+
+      <!-- Arrow down to Tech Lead Approval -->
+      <line x1="350" y1="847" x2="350" y2="865" stroke="#f0c040" stroke-width="1.5" stroke-dasharray="4,2" marker-end="url(#arrowgold)"/>
+
+      <!-- Tech Lead Approval box -->
+      <rect x="190" y="867" width="320" height="38" rx="5" fill="#1e293b" stroke="#f0c040" stroke-width="1.5"/>
+      <text x="350" y="885" text-anchor="middle" fill="#f0c040" font-size="11" font-weight="700">Tech Lead Approval</text>
+      <text x="350" y="899" text-anchor="middle" fill="#94a3b8" font-size="9">validates every proposed change before any system component is updated</text>
+
+      <!-- Left margin: compliance spine (pink, x=4) Tech Lead → Compliance Gate -->
+      <path d="M192,882 L4,882 L4,186 L172,186" stroke="#fca5a5" stroke-width="1" fill="none" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+
+      <!-- Left margin: dashboard spine (gold, x=12) — Tech Lead updates any component via dashboard -->
+      <path d="M200,886 L12,886 L12,114 L182,114" stroke="#f0c040" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrowgold)"/>
+      <!-- Stubs from spine into each updatable component -->
+      <line x1="12" y1="261" x2="40" y2="261" stroke="#f0c040" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arrowgold)"/>
+      <line x1="12" y1="348" x2="40" y2="348" stroke="#f0c040" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arrowgold)"/>
+      <line x1="12" y1="425" x2="180" y2="425" stroke="#f0c040" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arrowgold)"/>
+      <line x1="12" y1="493" x2="185" y2="493" stroke="#f0c040" stroke-width="1" stroke-dasharray="2,2" marker-end="url(#arrowgold)"/>
+
+      <!-- Right path: threshold tuning → Router -->
+      <path d="M500,886 L746,886 L746,563 L723,563" stroke="#f0c040" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrowgold)"/>
+
+      <!-- Labels -->
+      <text x="16" y="670" fill="#f0c040" font-size="7" transform="rotate(-90,16,670)">dashboard: update any component</text>
+      <text x="4" y="435" fill="#fca5a5" font-size="7" transform="rotate(-90,4,435)">rule updates → compliance</text>
+      <text x="752" y="731" fill="#f0c040" font-size="7" transform="rotate(90,752,731)">thresholds → routing</text>
+    </svg>
+  </div>
+  <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 24px;margin:24px 0 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;">
+    <span style="font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;">Try it</span>
+    <a href="https://cro.jessetheron.com" target="_blank" style="font-size:14px;font-weight:700;color:#0a0f1e;text-decoration:none;border-bottom:2px solid #f0c040;">Live dashboard &rarr; cro.jessetheron.com</a>
+    <span style="color:#cbd5e1;">&nbsp;|&nbsp;</span>
+    <a href="#run" style="font-size:14px;color:#64748b;text-decoration:none;">CLI instructions &darr;</a>
+  </div>
+
+  <p><strong>Workflow.</strong> Four triggers, one pipeline: dashboard URL entry, scheduled catalogue scan, Magento publish webhook, or review threshold event. Compliance runs first — a PROHIBITED finding halts everything. Then 11 dimension analyses run in parallel, each quoting direct evidence from the page. High-priority findings alert via Slack; approved changes write back to Magento. Two passive watchers sit outside the pipeline — regulatory (EFSA/FSA updates) and CRO (industry research) — feeding the improvement layer for human review, never triggering analysis directly.</p>
+
+  <p><strong>Prototype.</strong> One AI call per dimension, parallel, independent — each starting from the same evidence. 19 deterministic checks run first, establishing facts (schema, review count, image count, CTA structure, PageSpeed) as ground truth so the model only reasons about things that need judgement. Rubrics are editable JSON; criteria and weights update without touching code. Catalogue ranking uses Wilson Score — handles rating and volume together, no configuration needed. What's automated and what requires human sign-off is in <a href="#d5">Section 5</a>.</p>
+
+  <p><strong>Long-term.</strong> The architecture is designed for layer swaps, not rebuilds. Multi-agent coordination comes in where dimensions genuinely need to synthesise — dimension i (creative ideas) is the obvious first case. RAG replaces flat context injection once there's an internal knowledge base worth retrieving from: brand guidelines, A/B history, per-SKU conversion data. Wilson Score upgrades to Bayesian Beta-Binomial with Thompson Sampling as conversion data arrives — each product gets its own distribution, uncertain products get explored automatically.</p>
+
+  <h3>Component breakdown</h3>
+
+  <div class="component-breakdown">
+
+  <details open>
+    <summary>0. Triggers</summary>
+    <div class="detail-body">
+      <table>
+        <tr><th>Trigger</th><th>When</th><th>What runs</th></tr>
+        <tr><td><strong>URL input</strong></td><td>On demand — any marketer, any time</td><td>Single product page</td></tr>
+        <tr><td><strong>Scheduled scan</strong></td><td>Cron job — timing agreed with the team</td><td>Full catalogue, prioritised output</td></tr>
+        <tr><td><strong>Magento webhook</strong></td><td>When a page is edited and published</td><td>That page, automatically</td></tr>
+        <tr><td><strong>Review threshold</strong></td><td>When a product crosses N reviews</td><td>Trust signal re-run only</td></tr>
+      </table>
+      <p>Each trigger enters the same pipeline — the trigger type is logged but doesn't change what happens next. The two passive watchers (regulatory and CRO) sit outside the main pipeline and feed into the Improvement Layer rather than triggering analysis directly — see component 11.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>1. Extractor</summary>
+    <div class="detail-body">
+      <p>Scrapes PW's Magento pages and returns 49+ structured fields — product name, H1, review count, star rating, price, tier, images, claims, video, FAQ, schema markup, dietary badges, flavour count, CTA structure, urgency signals, certifications, and review text. PW stores ratings on a 0–100 scale rather than 1–5 — the extractor converts these. Reviews are paginated via Magento's AJAX endpoint to pull the full set. Scheduled scans read the sitemap rather than a hardcoded URL list — a hardcoded list silently missed 50 of 107 products. If a field fails, it logs a warning and continues; a broken field never stops a catalogue scan.</p>
+      <p>Long-term: swap requests/BeautifulSoup for <a href="https://crawl4ai.com" target="_blank">Crawl4AI</a> (self-hosted, clean text output, keeps page data within PW's infrastructure) and pass gallery images to a vision model to assess content quality — currently the extractor counts images but can't evaluate them. The same scrape-and-check logic also extends to support articles and blog posts; a weekly HTTP check on embedded URLs would catch broken links and dead videos across the site with no AI calls needed.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>2. Compliance gate</summary>
+    <div class="detail-body">
+      <p>The first thing that runs after scraping. Checks the page's claims against a human-maintained rules file. If anything is flagged as prohibited, the pipeline stops immediately and alerts the regulatory lead. Claude never interprets regulatory rules — a person writes and maintains them, the system applies them. More detail in <a href="#d3">Section 3</a>.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>3. Brand context + voice</summary>
+    <div class="detail-body">
+      <p>In the prototype, the voice profile is inferred from public evidence: the About page, Locker Room content, representative live PDPs, and the locally captured PDP standards file — giving the model brand/editorial tone and product-page selling voice without pretending we have internal docs. In production this comes from the marketing team directly: their tone of voice guidelines, approved copy examples, what good looks like by category. That conversation happens in week one. See <a href="#d8">Section 8</a> for why.</p>
+      <p>Both the voice profile and a set of verified PW facts (HQ, tier system, markets) are injected into all 11 dimension prompts — because dimensions run in parallel with no shared state, every prompt needs its own copy of this context, otherwise SEO might suggest copy that clashes with brand tone. One update propagates everywhere. Long-term: the full context block (~800 tokens, same for every prompt) gets replaced with a RAG layer — brand guidelines, tone examples, competitor benchmarks, and category-specific standards are chunked and retrieved per-dimension so each prompt gets only what's relevant to it.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>3b. Data enrichment</summary>
+    <div class="detail-body">
+      <p>A layer that sits between extraction and analysis, adding what the business knows about a page on top of what's scraped from it. Currently placeholder — the structure is there from day one so the analysis prompts are already written to use the data when it arrives.</p>
+      <p>Planned connectors (based on PW's likely stack — to be confirmed with the team): <strong>GA4</strong> — actual conversion rate, add-to-cart %, bounce rate per product URL; <strong>Hotjar</strong> — how far people scroll, where they click, when they leave; <strong>Trustpilot API</strong> — the full review set; <strong>Magento</strong> — price history, variant counts, stock levels; <strong>Richpanel (live chat)</strong> — the real questions customers ask about each product, fed directly into the customer objections analysis; <strong>CRM</strong> — repeat purchase rate by product.</p>
+      <p>If a connector isn't available, the pipeline keeps going and notes what's missing. Nothing here can stop the analysis from running.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>4. Deterministic scorer</summary>
+    <div class="detail-body">
+      <p>19 binary checks run directly from the scraped data before any AI call — does the page have a video? More than 50 reviews? An H1? Schema markup? Trust signal count within the Baymard ceiling (1–3 types optimal, 7+ actively harms conversion)? Return policy visible on the PDP? Mobile PageSpeed score above 80? These are facts, not judgements. Getting them out of the way first means the AI only has to reason about things that actually need reasoning, and these scores are passed into the AI prompts as pre-evaluated ground truth.</p>
+      <p><strong>Content hashing:</strong> before any analysis runs, the extractor hashes the page body. If the hash matches the previous run, the pipeline skips all 11 API calls and returns the cached results. On a 107-product catalogue scan most pages won't have changed — this alone could cut API cost by 80%+ on scheduled runs. Only pages that have actually changed get re-analysed.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>5. 11 parallel analyses</summary>
+    <div class="detail-body">
+      <p>One AI call per dimension, all running at the same time. Each one scores independently — they don't see each other's conclusions. The 11 dimensions: headline clarity, benefit hierarchy, positioning, customer objections, trust signals, SEO, visual messaging, DTC benchmark, creative ideas, channel comparison, brand voice.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>6. Compile + Rank</summary>
+    <div class="detail-body">
+      <p>All outputs from the 19 deterministic checks and 11 AI analyses are merged and deduplicated — the same finding appearing in multiple dimensions becomes one entry, not several. The consolidated list is sorted by impact + confidence before the Critic sees it.</p>
+      <p><strong>Prototype:</strong> catalogue ranking uses Wilson Score — accounts for both rating and review count, requires no configuration, and is accurate enough to demonstrate the system. <strong>Production:</strong> a Bayesian Beta-Binomial model with Thompson Sampling, where each product has its own Beta distribution initialised from the category average as a prior. As conversion data arrives the posterior updates; Thompson Sampling draws from each distribution at ranking time, so uncertain products get explored and established ones surface reliably — no rigid A/B framework needed. For the PDP optimiser the "arm" is a dimension × category × recommendation type combination, and the T+2w/4w/8w outcome checks provide the delayed reward signal. Phase 2 builds the architecture that makes Phase 3 (contextual bandits conditioning on device, segment, tier) a layer swap, not a rebuild.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>7. Critic layer</summary>
+    <div class="detail-body">
+      <p>Before any recommendation goes to a marketer, two checks run. First: every quoted piece of evidence is matched back against the actual page text to confirm it's real. Second: a separate AI call looks across all the compiled findings for contradictions or inconsistencies. A challenged recommendation doesn't get discarded — its confidence score drops and it's force-routed to P2 human review regardless of how high-impact it looked. Targeted re-runs on challenged items are a v2 roadmap addition.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>8. Router + Tracker</summary>
+    <div class="detail-body">
+      <p>Each recommendation gets assigned a priority based on confidence, evidence quality, and potential impact. Low-confidence or unverifiable recommendations always go to human review regardless of how significant they look. The Tracker saves a snapshot on each run — on subsequent runs it shows what's new, what's been resolved, and what's changed, so the team can see whether recommendations are being actioned and whether things are improving over time.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>9. Report + Approval queue</summary>
+    <div class="detail-body">
+      <p>A self-contained HTML report with a compliance summary, quick wins, scorecard across all 11 dimensions, and a full recommendations table. Items that need human review go into an approval queue — accept, edit, or reject. Every decision is logged and feeds back into future recommendations.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>10. Feedback + analytics layer</summary>
+    <div class="detail-body">
+      <p>Two feedback signals run after every cycle: immediate human decision feedback and delayed analytics feedback. Both feed into the Improvement Layer and require Tech Lead Approval before any system component updates. The dashboard makes this handoff-friendly: a non-technical team member can manage calibration without touching code. See D7 for the full measurement framework.</p>
+      <p><strong>Immediate prompt feedback.</strong> The mechanism is dynamic few-shot injection: every accept, edit, and reject is logged with full context and injected into future prompts for the same dimension and product category. Both positive and negative examples go in — a rejected recommendation with a reason is as valuable to the next run as an accepted one. Acceptance rates tune routing thresholds monthly.</p>
+      <p><strong>Delayed outcome feedback.</strong> After a change is pushed to a PDP, the Analytics Log schedules outcome checks at T+2w, T+4w, and T+8w — comparing metrics against a baseline and against unchanged comparable products. Deltas build into catalogue-wide pattern data: which change types work by product category, tier, and review count. When analytics is connected, outcome data closes the loop on revenue rather than just approval preference.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>11. Watchers</summary>
+    <div class="detail-body">
+      <p>Two passive monitors that sit outside the main pipeline and feed findings into the Improvement Layer for human review. The <strong>regulatory watcher</strong> checks EFSA and UK FSA update pages weekly and alerts the regulatory lead if anything has changed — it never updates the compliance rules file automatically; all regulatory decisions stay with people. The <strong>CRO watcher</strong> monitors key industry research sources monthly — Baymard Institute, CXL, Nielsen Norman Group, Shopify research — for new DTC and supplement e-commerce findings. When the Tech Lead validates a new finding as relevant to PW's catalogue, the corresponding rubric criterion is updated and logged. Together these two loops mean the system's rules and rubrics stay current without requiring anyone to manually track the research landscape.</p>
+      <p>The rubrics are only as good as the research they're built on. A system that doesn't update its own scoring criteria as new CRO evidence emerges will eventually drift from best practice — recommending things that were true in 2022 but have since been refined or contradicted.</p>
+      <p>The research watcher is a scheduled check (monthly, or on demand in v2) that monitors DTC and supplement CRO evidence. When a new finding is flagged — for example, an update on mobile checkout friction or subscription nudge placement — it goes into a human-review queue. If the Tech Lead validates it as relevant to the PW catalogue, the corresponding rubric criterion is updated and the change is logged. The next run reflects the new evidence.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>12. Now vs Later</summary>
+    <div class="detail-body">
+      <p>Three of the industry findings translate directly into checks the prototype can run today, without any internal data access:</p>
+      <table>
+        <tr><th>Finding</th><th>Implementation</th><th>Status</th></tr>
+        <tr>
+          <td><strong>Trust signal ceiling</strong><br><small>Baymard: 7+ types hurts conversion vs. 1–3</small></td>
+          <td>Count distinct trust signal types on the page. Flag if more than 3 are present — the system should not keep recommending more when the page already has enough.</td>
+          <td class="risk-medium">Check 17 — in codebase</td>
+        </tr>
+        <tr>
+          <td><strong>Return policy on the PDP</strong><br><small>Baymard: 60% of shoppers look for it on the product page specifically</small></td>
+          <td>Scan scraped body text for return/refund language within the product page content. Binary pass/fail: is it there or not.</td>
+          <td class="risk-medium">Check 18 — in codebase</td>
+        </tr>
+        <tr>
+          <td><strong>Mobile PageSpeed score</strong><br><small>70%+ of supplement purchases on mobile · sub-80 score is a direct conversion penalty</small></td>
+          <td>Call Google PageSpeed Insights API, extract the mobile performance score, cache the result per snapshot, and flag if below 80.</td>
+          <td class="risk-medium">Check 19 — in codebase</td>
+        </tr>
+      </table>
+      <p>Everything else — scroll depth, search queries, support chat history, CRM, live conversion rate, add-to-cart rate, stock, and price history — requires internal access. Those signals usually change the <em>priority</em> of recommendations rather than creating entirely new recommendation types. The enrichment layer connects them when the team is ready.</p>
+    </div>
+  </details>
+
+  </div>
+
+</section>
+
+<!-- D2: Example Inputs -->
+<section id="d2">
+  <div class="section-number">Deliverable 2</div>
+  <h2>Example Inputs</h2>
+
+  <p>Here's what the system extracts from the AI Greens page. The raw HTML is a mess of microdata, JSON-LD, and Magento class names — this is what it looks like after the extractor has done its job.</p>
+
+  <pre><code><span class="cmt"># output of extract('https://www.theproteinworks.com/ai-greens')</span>
+{
+  <span class="key">"url"</span>: <span class="str">"https://www.theproteinworks.com/ai-greens"</span>,
+  <span class="key">"product_name"</span>: <span class="str">"AI Greens"</span>,
+  <span class="key">"meta_title"</span>: <span class="str">"AI Greens | 172 Nutrients | The Protein Works"</span>,
+  <span class="key">"meta_description"</span>: <span class="str">"AI Greens delivers 172 health benefits in one scoop..."</span>,
+  <span class="key">"body_text"</span>: <span class="str">"AI Greens is a next-generation greens supplement combining 172 nutrients... [847 words]"</span>,
+  <span class="key">"h1"</span>: <span class="str">"AI Greens"</span>,
+  <span class="key">"h2s"</span>: [<span class="str">"What is AI Greens"</span>, <span class="str">"172 Health Benefits"</span>,
+           <span class="str">"Boosts Energy Levels"</span>, <span class="str">"Immune System Support"</span>,
+           <span class="str">"Gut Health &amp; Digestion"</span>, <span class="str">"Mental Clarity &amp; Focus"</span>],
+  <span class="key">"price"</span>: <span class="str">"£34.99"</span>,
+  <span class="key">"was_price"</span>: <span class="str">"£44.99"</span>,
+  <span class="key">"price_per_serving"</span>: <span class="str">"£1.17"</span>,
+  <span class="key">"cta_info"</span>: {
+    <span class="str">"primary_text"</span>: <span class="str">"Add to Bag"</span>,
+    <span class="str">"count"</span>: 2,             <span class="cmt"># two add-to-bag buttons found (hero + sticky bar)</span>
+    <span class="str">"has_sticky_cta"</span>: <span class="kw">true</span>,
+    <span class="str">"secondary_ctas"</span>: [<span class="str">"Subscribe &amp; Save 15%"</span>]
+  },
+  <span class="key">"review_count"</span>: 32,
+  <span class="key">"star_rating"</span>: 4.3,
+  <span class="key">"tier"</span>: <span class="kw">null</span>,            <span class="cmt"># No tier — a gap vs. protein products</span>
+  <span class="key">"has_video"</span>: <span class="kw">true</span>,       <span class="cmt"># Rare on PW PDPs — a genuine asset</span>
+  <span class="key">"has_faq"</span>: <span class="kw">true</span>,
+  <span class="cmt"># has_schema and schema_types retained as flat fields for downstream compat — see schema_completeness below</span>
+  <span class="key">"image_count"</span>: 6,
+  <span class="key">"subscription_available"</span>: <span class="kw">true</span>,
+  <span class="key">"size_options_count"</span>: 3,
+  <span class="key">"has_multiple_sizes"</span>: <span class="kw">true</span>,
+  <span class="key">"size_variant_count"</span>: 3,
+  <span class="key">"bnpl_mentioned"</span>: <span class="kw">false</span>,
+  <span class="key">"word_count"</span>: 847,
+  <span class="key">"claims"</span>: [
+    <span class="str">"172 Health Benefits"</span>,
+    <span class="str">"Boosts gut health"</span>,
+    <span class="str">"Enhancing focus and mental clarity"</span>,
+    <span class="str">"Strengthen your body's natural defences"</span>,
+    <span class="str">"Incredible taste"</span>
+  ],
+  <span class="key">"dietary_badges"</span>: [<span class="str">"Vegan"</span>, <span class="str">"GMO-Free"</span>],
+  <span class="key">"flavour_count"</span>: 2,
+  <span class="key">"cross_sell_count"</span>: 4,
+  <span class="key">"review_texts"</span>: [<span class="cmt">/* full review bodies, paginated via AJAX */</span>],
+  <span class="key">"reviews_scraped"</span>: 32,
+  <span class="key">"reviews_paginated"</span>: <span class="kw">true</span>,
+  <span class="key">"reviews_source"</span>: <span class="str">"magento_ajax"</span>,
+  <span class="key">"latest_review_date"</span>: <span class="str">"2026-03-11"</span>,
+  <span class="key">"review_velocity"</span>: 4,       <span class="cmt"># reviews in last 90 days — low signal strength</span>
+  <span class="key">"review_age_distribution"</span>: {<span class="str">"reviews_last_30d"</span>: 1, <span class="str">"reviews_last_90d"</span>: 4, <span class="str">"reviews_last_180d"</span>: 9},
+  <span class="key">"hreflang"</span>: {},           <span class="cmt"># absent — international SEO gap for DE/FR/IE/ES/PL markets</span>
+  <span class="key">"schema_completeness"</span>: {
+    <span class="str">"types"</span>: [<span class="str">"Product"</span>],                        <span class="cmt"># FAQPage absent despite FAQ section on page</span>
+    <span class="str">"has_product_schema"</span>: <span class="kw">true</span>,
+    <span class="str">"has_faqpage_schema"</span>: <span class="kw">false</span>,
+    <span class="str">"has_aggregate_rating_in_schema"</span>: <span class="kw">false</span>,  <span class="cmt"># missing from JSON-LD</span>
+    <span class="str">"missing_fields"</span>: [<span class="str">"description"</span>, <span class="str">"offers"</span>]
+  },
+  <span class="key">"urgency_signals"</span>: [],        <span class="cmt"># none found — missed conversion lever</span>
+  <span class="key">"guarantee"</span>: {<span class="str">"has_guarantee"</span>: <span class="kw">false</span>, <span class="str">"guarantee_text"</span>: <span class="kw">null</span>},  <span class="cmt"># no money-back mention on PDP</span>
+  <span class="key">"free_delivery"</span>: {<span class="str">"free_delivery_mentioned"</span>: <span class="kw">true</span>, <span class="str">"free_delivery_threshold"</span>: <span class="str">"£50"</span>},
+  <span class="key">"certifications"</span>: [<span class="str">"B Corp"</span>],  <span class="cmt"># Informed Sport absent — significant for performance buyers</span>
+  <span class="key">"has_qa_section"</span>: <span class="kw">false</span>,
+  <span class="key">"social_proof_extras"</span>: {
+    <span class="str">"award_mentions"</span>: [],
+    <span class="str">"press_mentions"</span>: [],
+    <span class="str">"human_mentions"</span>: [<span class="str">"our in-house nutrition team"</span>],
+    <span class="str">"has_human_element"</span>: <span class="kw">true</span>    <span class="cmt"># present but vague — no named person</span>
+  },
+  <span class="key">"pagespeed_mobile"</span>: 71,    <span class="cmt"># Below 80 threshold — flagged</span>
+  <span class="key">"scraped_at"</span>: <span class="str">"2026-06-24T09:14:22Z"</span>
+}</code></pre>
+</section>
+
+<!-- D3: Prompt Logic -->
+<section id="d3">
+  <div class="section-number">Deliverable 3</div>
+  <h2>Prompt Logic</h2>
+
+  <h3>Prompt chain overview</h3>
+  <p>This is deliberately a prompt chain, not one "make this page better" request. Each prompt has a narrow job, receives controlled inputs, and returns structured output that the next layer can verify or route.</p>
+  <p>The prototype uses separate roles. <code>brand_voice.py</code> builds a cached public-site voice profile from PW public pages, representative PDPs, Locker Room content, and local PDP standards. <code>review_analyser.py</code> extracts review themes and claim-review gaps. <code>compliance_gate.py</code> classifies health and nutrition claims against market-filtered rules before CRO recommendations are trusted. <code>analyser.py</code> then runs 11 parallel dimension prompts, each driven by a JSON rubric, extracted PDP signals, brand context, brand voice, benchmarks, category PDP standards, deterministic pre-scores, and any accepted/rejected examples for that dimension and product category.</p>
+  <p>The prompt design is evidence-first. Scores are derived criterion-by-criterion rather than guessed: <code>MET</code> gets full points, <code>PARTIALLY_MET</code> half, and <code>NOT_MET</code> zero, normalised to 0-10. Uncertainty is explicit: the model must reduce confidence where source evidence is limited, and Python enforces rubric-level <code>confidence_cap</code> values after the call. <code>critic.py</code> checks evidence quality, contradictions, and duplicates before <code>router.py</code> deterministically converts confidence, impact, effort, and evidence quality into a human workflow priority.</p>
+
+  <table>
+    <tr><th>Stage</th><th>Prompt / role</th><th>Job</th><th>Guardrail</th></tr>
+    <tr><td>1</td><td>Brand Voice Extraction</td><td>Infer a structured PW voice profile from public brand, editorial, PDP, and standards sources.</td><td>Cached for 7 days; marked as public-site inferred and replaceable with internal guidelines in production.</td></tr>
+    <tr><td>2</td><td>Review Intelligence</td><td>Compare customer review themes against page claims.</td><td>Flags only genuine claim-review gaps; cached so the same reviews are not re-analysed every run.</td></tr>
+    <tr><td>3</td><td>Compliance Gate</td><td>Extract and classify health/nutrition claims before CRO recommendations are trusted.</td><td>Ambiguous claims become POTENTIAL_BREACH; WATCHLIST stays non-blocking; PROHIBITED halts the pipeline.</td></tr>
+    <tr><td>4</td><td>Dimension Analyst x11</td><td>Run one independent prompt per CRO dimension using that dimension's rubric.</td><td>Must score criterion-by-criterion, quote evidence, state confidence, keep recommendations concise, and return JSON only.</td></tr>
+    <tr><td>5</td><td>Critic</td><td>Check the merged recommendations for contradictions, duplicate ideas, and suspicious evidence.</td><td>Fuzzy evidence matching runs before the AI critic call.</td></tr>
+    <tr><td>6</td><td>Router</td><td>Convert recommendations into P1/P2/P3/P4 workflow items.</td><td>Low confidence, high impact, or unverifiable evidence forces human review.</td></tr>
+    <tr><td>7</td><td>Feedback injector</td><td>Inject accepted/rejected examples into future prompts for the same dimension and category.</td><td>Human decisions calibrate the system; they do not auto-update rules without approval.</td></tr>
+  </table>
+
+  <h3>How dimensions become prompts</h3>
+  <p>Each review dimension is encoded as JSON, not prose hidden inside the prompt. The shared prompt template stays stable; changing a criterion, point weight, benchmark note, category applicability rule, or confidence cap means editing that dimension's rubric file.</p>
+
+  <p>The prompt receives two types of input: structured fields from the extractor (facts already established — no inference needed) and the raw page text (for the AI to reason over). Separating them means the AI spends its attention on analysis, not re-deriving things the scraper already found.</p>
+
+  <table>
+    <tr><th>Structured field(s)</th><th>Primary dimension(s)</th></tr>
+    <tr><td>cta_info, urgency_signals, guarantee, free_delivery</td><td>h (DTC benchmark), d (customer objections)</td></tr>
+    <tr><td>certifications, social_proof_extras, review_age_distribution</td><td>e (trust signals), c (positioning)</td></tr>
+    <tr><td>schema_completeness, hreflang, pagespeed_mobile</td><td>f (SEO &amp; AEO)</td></tr>
+    <tr><td>review_count, star_rating, review_velocity</td><td>e (trust signals)</td></tr>
+    <tr><td>price, was_price, price_per_serving, tier, subscription_available</td><td>c (positioning), h (DTC benchmark)</td></tr>
+    <tr><td>image_count, has_video, cta_info.has_sticky_cta</td><td>g (visual messaging), h (DTC benchmark)</td></tr>
+    <tr><td>dietary_badges, claims, certifications</td><td>compliance gate, e (trust signals)</td></tr>
+  </table>
+
+  <h4>Example rubric slice</h4>
+
+  <pre><code>{
+  <span class="key">"dimension_id"</span>: <span class="str">"a"</span>,
+  <span class="key">"name"</span>: <span class="str">"Headline Clarity"</span>,
+  <span class="key">"weight"</span>: 6,
+  <span class="key">"pw_context"</span>: <span class="str">"PW's headline failure mode is internal naming..."</span>,
+  <span class="key">"criteria"</span>: [{
+    <span class="key">"criterion"</span>: <span class="str">"Product name is descriptive - a first-time visitor understands the category"</span>,
+    <span class="key">"type"</span>: <span class="str">"binary"</span>,
+    <span class="key">"points"</span>: 1,
+    <span class="key">"assessment"</span>: <span class="str">"Check H1. Score NOT_MET if the name is an internal code..."</span>
+  }],
+  <span class="key">"benchmark_note"</span>: <span class="str">"AG1 and Ritual lead with outcome/category, not internal product code."</span>
+}</code></pre>
+
+  <h3>The dimension prompt template</h3>
+  <p>All 11 dimensions use the same structure. That makes the output consistent, lets the critic compare dimensions, and lets new rubric criteria flow into analysis without changing the orchestration code.</p>
+
+  <h4>Brand voice constraint</h4>
+  <p>The brand voice profile is injected into every dimension, not only the Brand Voice dimension. That prevents one prompt from recommending generic supplement copy while another scores tone. Dimension k then explicitly evaluates whether PDP copy is direct, evidence-led, specific, and aligned with PW's public-site-derived PDP voice.</p>
+
+  <pre><code><span class="kw">You are</span> a conversion optimisation specialist reviewing a DTC supplement
+product page for The Protein Works (PW), a UK sports nutrition and wellness brand
+serving customers from competitive athletes to everyday health-conscious buyers.
+
+DIMENSION: {dimension_name}
+RUBRIC: {rubric_json}
+BRAND CONTEXT: {brand_context_json}
+BRAND VOICE PROFILE: {brand_voice_json}
+BENCHMARKS: {benchmark_data}
+
+PAGE CONTENT + EXTRACTED SIGNALS:
+{
+  "review_count": {review_count},
+  "star_rating": {star_rating},
+  "review_velocity": {review_velocity},
+  "review_age_distribution": {review_age_distribution},
+  "price": "{price}",
+  "was_price": "{was_price}",
+  "price_per_serving": "{price_per_serving}",
+  "tier": "{tier}",
+  "subscription_available": {subscription_available},
+  "image_count": {image_count},
+  "has_video": {has_video},
+  "cta_info": {cta_info},
+  "urgency_signals": {urgency_signals},
+  "guarantee": {guarantee},
+  "free_delivery": {free_delivery},
+  "certifications": {certifications},
+  "dietary_badges": {dietary_badges},
+  "social_proof_extras": {social_proof_extras},
+  "schema_completeness": {schema_completeness},
+  "hreflang": {hreflang},
+  "pagespeed_mobile": {pagespeed_mobile},
+  "has_faq": {has_faq},
+  "has_qa_section": {has_qa_section},
+  "word_count": {word_count}
+}
+
+PRE-EVALUATED CRITERIA:
+{pre_scored}
+<span class="cmt"># Scored from extracted page data. Accept as ground truth; do not re-evaluate.</span>
+
+<span class="cmt"># If prior decisions exist for this dimension + category:</span>
+PRIOR EXAMPLES FOR THIS DIMENSION + CATEGORY
+ACCEPTED:
+{positive_few_shot_examples}
+
+REJECTED:
+{negative_few_shot_examples}
+
+PAGE CONTENT (full body text for evidence and reasoning):
+---
+{page_text}
+---
+
+Instructions:
+1. Evaluate each rubric criterion individually as MET, PARTIALLY_MET, or NOT_MET.
+   Quote directly from the page as evidence. If no evidence exists, write <span class="str">"not found on page"</span>.
+2. Calculate the score from rubric points only:
+   MET = full points, PARTIALLY_MET = half points, NOT_MET = 0.
+   Do not estimate or guess the score.
+3. Use pw_context, known_errors, and brand voice when evaluating. If the rubric
+   identifies a PW-specific issue, flag it even if it is not a generic CRO rule.
+4. State confidence 0.0-1.0. Reduce confidence when source-only assessment
+   limits what can be verified, especially images, layout, and above-fold state.
+   If confidence &lt; 0.6, explain why in uncertainty_reason.
+5. Write a concise marketer-facing recommendation list.
+   Merge related NOT_MET/PARTIALLY_MET criteria into one action where possible.
+   Return at most 6 recommendations for this dimension.
+   Each recommendation must quote page evidence, or use <span class="str">[not found on page]</span>.
+   Keep title <= 8 words, detail <= 45 words, and evidence <= 160 characters.
+6. Do not invent claims. Do not describe images you cannot see.
+7. Return structured JSON only. No commentary outside the JSON.
+
+Return this exact structure:
+{
+  <span class="key">"dimension"</span>: str,
+  <span class="key">"score"</span>: float,
+  <span class="key">"confidence"</span>: float,
+  <span class="key">"uncertainty_reason"</span>: str | null,
+  <span class="key">"criteria_evaluation"</span>: [{
+    <span class="key">"criterion"</span>: str,
+    <span class="key">"result"</span>: <span class="str">"MET|PARTIALLY_MET|NOT_MET"</span>,
+    <span class="key">"evidence"</span>: str,
+    <span class="key">"points_awarded"</span>: float
+  }],
+  <span class="key">"recommendations"</span>: [{
+    <span class="key">"rec_id"</span>: str,
+    <span class="key">"title"</span>: str,
+    <span class="key">"detail"</span>: str,
+    <span class="key">"evidence"</span>: str,
+    <span class="key">"impact"</span>: <span class="str">"low|medium|high"</span>,
+    <span class="key">"effort"</span>: <span class="str">"low|medium|high"</span>,
+    <span class="key">"priority"</span>: <span class="str">"P0|P1|P2|P3|P4"</span>
+  }]
+}</code></pre>
+  <h3>Prompt guardrails</h3>
+  <table>
+    <tr><th>Risk</th><th>Prompt / code control</th><th>Result</th></tr>
+    <tr><td>Invented evidence</td><td>Every criterion and recommendation must quote page evidence or use <code>[not found on page]</code>; fuzzy evidence matching runs after analysis.</td><td>Missing or fuzzy-failed evidence is forced to human review instead of auto-implementation.</td></tr>
+    <tr><td>False confidence</td><td>The prompt requires an uncertainty reason below 0.6 confidence; rubric-level <code>confidence_cap</code> values are enforced in Python.</td><td>Visual, layout, above-fold, and unavailable data gaps cannot be reported as high-confidence findings.</td></tr>
+    <tr><td>Vague scoring</td><td>Each dimension is a point-weighted JSON rubric: <code>MET</code>, <code>PARTIALLY_MET</code>, and <code>NOT_MET</code> map to fixed scores.</td><td>The model explains criterion outcomes; it does not invent an overall score.</td></tr>
+    <tr><td>Cross-dimension contamination</td><td>All 11 dimensions run independently with the same evidence but different rubric payloads.</td><td>SEO, brand voice, compliance, and CRO dimensions can disagree, then the critic catches conflicts.</td></tr>
+    <tr><td>Overlong output</td><td>The prompt caps recommendations at six per dimension and constrains title, detail, and evidence length.</td><td>The report stays marketer-readable while the full audit remains available.</td></tr>
+  </table>
+
+  <h3>Two types of compliance checks</h3>
+
+  <p>Most tools treat compliance as one thing. This system separates two quite different risks:</p>
+
+  <table>
+    <tr><th>Type</th><th>What it covers</th><th>Examples from AI Greens</th><th>What happens</th></tr>
+    <tr>
+      <td><strong>Regulatory</strong></td>
+      <td>EFSA/FSA health claims rules</td>
+      <td>"172 Health Benefits", unauthorised nutrient claims</td>
+      <td>Pipeline stops. Regulatory lead alerted immediately.</td>
+    </tr>
+    <tr>
+      <td><strong>Advertising standards</strong></td>
+      <td>ASA/CAP — vague claims, big promises without proof</td>
+      <td>"Incredible taste" when reviews say otherwise, "best on the market"</td>
+      <td>Flagged for human review. Doesn't halt the pipeline.</td>
+    </tr>
+  </table>
+
+  <div class="callout red">
+    <strong>Important design decision</strong>
+    The AI does not browse or interpret source regulations directly. A human writes and maintains the rules file; the system applies that controlled rule set. Regulatory language is too precise to paraphrase — getting it wrong creates liability, not just inaccuracy.
+  </div>
+
+  <h3>Compliance gate prompt</h3>
+
+  <pre><code><span class="kw">You are</span> a food and health claims compliance checker for UK and EU supplement markets.
+
+MARKET: {market}  <span class="cmt"># uk | de | fr | ie | es | pl</span>
+
+RELEVANT RULES (from compliance_rules.json):
+{matched_rules_json}
+
+PRE-EXTRACTED CLAIMS (hints - may be incomplete):
+{claims_json}
+
+PAGE CONTENT (first 4000 chars):
+---
+{body_text_excerpt}
+---
+
+For each claim:
+1. Identify health and nutrition claims from both the hints and page content
+2. Match each claim against the provided rules
+3. Classify: PERMITTED | CONDITIONAL | WATCHLIST | POTENTIAL_BREACH | PROHIBITED
+4. If CONDITIONAL: state what condition must be met (e.g. dose per day)
+5. If ambiguous or no clear permitted equivalent exists, classify POTENTIAL_BREACH
+6. compliance_block = true ONLY if any claim is classified PROHIBITED
+
+Return JSON only. No commentary.
+{
+  <span class="key">"claims_found"</span>: [...],
+  <span class="key">"flags"</span>: [{
+    <span class="key">"claim"</span>: str,
+    <span class="key">"classification"</span>: str,
+    <span class="key">"rule_matched"</span>: str,
+    <span class="key">"risk_level"</span>: str | null,
+    <span class="key">"owner"</span>: str | null,
+    <span class="key">"action"</span>: str | null,
+    <span class="key">"suggested_rewrite"</span>: str | null,
+    <span class="key">"note"</span>: str
+  }],
+  <span class="key">"compliance_block"</span>: bool
+}</code></pre>
+
+  <h3>Critic layer prompt</h3>
+
+  <pre><code><span class="kw">You are</span> reviewing multi-dimension product page analysis for quality.
+Flag only genuine issues — do not invent problems.
+
+PAGE CONTENT EXCERPT:
+---
+{body_text_excerpt}
+---
+
+RECOMMENDATIONS TO REVIEW:
+{recs_summary_json}
+
+Check for:
+1. Contradictions between dimensions (e.g. dim a: "benefit in headline"
+   but dim b: "no benefit above fold")
+2. Suspicious evidence (quotes that appear paraphrased or invented,
+   not verbatim from the excerpt above)
+3. Duplicate recommendations (different rec_ids, same change)
+
+Return JSON only:
+{
+  <span class="key">"contradictions"</span>: [{<span class="key">"rec_ids"</span>: [...], <span class="key">"note"</span>: str}],
+  <span class="key">"suspicious_evidence"</span>: [{<span class="key">"rec_id"</span>: str, <span class="key">"note"</span>: str}],
+  <span class="key">"duplicates"</span>: [{<span class="key">"rec_ids"</span>: [...], <span class="key">"note"</span>: str}],
+  <span class="key">"overall_quality"</span>: <span class="str">"high|medium|low"</span>
+}</code></pre>
+  <p class="footnote">Implementation note: fuzzy evidence failures are automatically forced to P2 in the router. Claude critic findings are surfaced in the report for human review and are intended to drive targeted re-runs in v2.</p>
+
+  <h3>Routing logic</h3>
+  <table>
+    <tr><th>Priority</th><th>Condition</th><th>Action</th><th>SLA</th></tr>
+    <tr><td><span class="badge badge-red">P0 BLOCK</span></td><td>compliance_block = True before recommendation routing</td><td>Halt pipeline, alert, escalate to regulatory</td><td>Immediate</td></tr>
+    <tr><td><span class="badge badge-green">P1 AUTO</span></td><td>confidence ≥ 0.85, impact low/medium, effort low, no evidence override</td><td>Auto-implementation queue</td><td>Next sprint</td></tr>
+    <tr><td><span class="badge badge-amber">P2 REVIEW</span></td><td>confidence &lt; 0.85, or impact high, or evidence = [not found on page]</td><td>Human review</td><td>48h</td></tr>
+    <tr><td><span class="badge badge-red">P3 ESCALATE</span></td><td>confidence &lt; 0.6 AND impact high</td><td>Urgent human review</td><td>4h</td></tr>
+    <tr><td><span class="badge" style="background:#f1f5f9;color:#64748b">P4 BACKLOG</span></td><td>low impact, or confidence low + impact low</td><td>Logged, not actioned</td><td>Quarterly review</td></tr>
+  </table>
+  <div class="callout">
+    <strong>Override rule</strong>
+    If a recommendation can't quote anything from the page, it goes to human review — regardless of how high-impact it looks. No verifiable evidence means a human checks it first.
+  </div>
+</section>
+
+<!-- D4: Example Output -->
+<section id="d4">
+  <div class="section-number">Deliverable 4</div>
+  <h2>Example Output</h2>
+
+  <p>Real output from running the system against two live PW product pages. Full reports linked below &mdash; this is what a marketer would see in their approval queue.</p>
+
+  <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap;">
+    <p style="margin:0;"><strong>AI Greens</strong> &mdash; overall score 4.5/10 &middot; compliance WARNINGS &middot; 13 actions generated</p>
+    <a href="/protein-works/example-reports/report_www-theproteinworks-com-ai-greens.html" target="_blank" style="display:inline-block;background:#f0c040;color:#0a0f1e;font-size:13px;font-weight:700;padding:6px 14px;border-radius:4px;text-decoration:none;white-space:nowrap;">View AI Greens report &rarr;</a>
+  </div>
+
+  <table>
+    <tr><th>ID</th><th>Dimension</th><th>Recommendation</th><th>Evidence (direct page quote)</th><th>Impact</th><th>Effort</th><th>Priority</th></tr>
+    <tr>
+      <td>comp-01</td>
+      <td>Compliance</td>
+      <td>Remove disease prevention language &mdash; prohibited under UK FSA/EFSA</td>
+      <td>&ldquo;keeping you protected all year-round&rdquo; &mdash; disease prevention framing with no authorised pathway. Buried inside an otherwise compliant immune claim; passes a manual skim, fails a regulatory audit.</td>
+      <td><span class="badge badge-red">High</span></td>
+      <td><span class="badge badge-green">Low</span></td>
+      <td><span class="badge badge-red">P0</span></td>
+    </tr>
+    <tr>
+      <td>comp-02</td>
+      <td>Compliance</td>
+      <td>Reword energy composite claim to cite specific authorised nutrients</td>
+      <td>&ldquo;supports energy, focus &amp; mental performance&rdquo; &mdash; composite claim with no per-nutrient attribution. POTENTIAL_BREACH; fixable by naming the B vitamins or Vitamin C that carry the authorised claim.</td>
+      <td><span class="badge badge-amber">Medium</span></td>
+      <td><span class="badge badge-green">Low</span></td>
+      <td><span class="badge badge-amber">P2</span></td>
+    </tr>
+    <tr>
+      <td>e-01</td>
+      <td>Trust Signals</td>
+      <td>Reduce trust signal types &mdash; currently 4, above the Baymard conversion ceiling of 3</td>
+      <td>Certifications, review stars, money-back guarantee, and awards badges all present simultaneously. Baymard research: &gt;3 trust signal types can reduce conversion. Consolidate to the three highest-credibility signals.</td>
+      <td><span class="badge badge-amber">Medium</span></td>
+      <td><span class="badge badge-green">Low</span></td>
+      <td><span class="badge badge-amber">P2</span></td>
+    </tr>
+    <tr>
+      <td>a-01</td>
+      <td>Headline Clarity</td>
+      <td>Rewrite H1 to lead with a primary benefit &mdash; scores 2.1/10</td>
+      <td>&ldquo;All In A.I. Greens&rdquo; &mdash; product name only, no benefit. A shopper arriving from paid search has no immediate reason to stay. Top DTC supplement headlines lead with outcome within the first 8 words.</td>
+      <td><span class="badge badge-green">High</span></td>
+      <td><span class="badge badge-green">Low</span></td>
+      <td><span class="badge badge-amber">P2</span></td>
+    </tr>
+    <tr>
+      <td>f-01</td>
+      <td>SEO / AEO</td>
+      <td>Add FAQPage schema &mdash; FAQ section present but not marked up</td>
+      <td>Extractor confirmed: has_faq: True, schema_types: [Product]. FAQPage schema absent. Direct AI overview and featured snippet opportunity missed on every greens-related query.</td>
+      <td><span class="badge badge-amber">Medium</span></td>
+      <td><span class="badge badge-green">Low</span></td>
+      <td><span class="badge badge-green">P1</span></td>
+    </tr>
+  </table>
+
+  <div style="display:flex;align-items:center;gap:16px;margin-top:28px;margin-bottom:14px;flex-wrap:wrap;">
+    <p style="margin:0;"><strong>Diet Meal 360</strong> &mdash; overall score 5.5/10 &middot; compliance WARNINGS &middot; 11 actions generated</p>
+    <a href="/protein-works/example-reports/report_www-theproteinworks-com-diet-meal-replacement.html" target="_blank" style="display:inline-block;background:#f0c040;color:#0a0f1e;font-size:13px;font-weight:700;padding:6px 14px;border-radius:4px;text-decoration:none;white-space:nowrap;">View Diet Meal 360 report &rarr;</a>
+  </div>
+
+  <table>
+    <tr><th>ID</th><th>Dimension</th><th>Recommendation</th><th>Evidence (direct page quote)</th><th>Impact</th><th>Effort</th><th>Priority</th></tr>
+    <tr>
+      <td>comp-03</td>
+      <td>Compliance</td>
+      <td>GLP-1 badge requires legal sign-off before next campaign</td>
+      <td>&ldquo;GLP-1 friendly&rdquo; &mdash; no authorised UK FSA or EFSA claim framework for GLP-1 compatibility. MHRA positioning risk (food product alongside prescription medication). Flagged POTENTIAL_BREACH, reclassified WATCHLIST after human review confirmed grounded nutrient claims on the category page. Legal sign-off required before scaling in paid media.</td>
+      <td><span class="badge badge-red">High</span></td>
+      <td><span class="badge badge-amber">Medium</span></td>
+      <td><span class="badge badge-amber">P2</span></td>
+    </tr>
+    <tr>
+      <td>c-02</td>
+      <td>Positioning</td>
+      <td>Resolve tier conflict &mdash; visible badge says GOLD, structured data says BLACK</td>
+      <td>Page badge: GOLD. Product schema JSON-LD: BLACK. Caught by cross-referencing visible content against structured data &mdash; risk of incorrect catalogue sorting and tier-based pricing errors downstream.</td>
+      <td><span class="badge badge-amber">Medium</span></td>
+      <td><span class="badge badge-green">Low</span></td>
+      <td><span class="badge badge-green">P1</span></td>
+    </tr>
+  </table>
+
+  <p style="margin-top:16px;color:#64748b;font-size:14px;">Full reports include: compliance panel, 11-dimension scorecard, catalogue context (Wilson Score rank across all PW products), review sentiment analysis, and a sortable recommendations table with routing notes.</p>
+
+  <h3>The P2 queue working as designed: Diet Meal 360 GLP-1 case</h3>
+  <p>Running the same tool against the Diet Meal 360 page surfaced a "GLP-1 friendly" badge. The system initially flagged this as POTENTIAL_BREACH — there is no authorised UK FSA or EFSA claim framework for GLP-1 compatibility. It went straight to P2: high impact, low confidence, human required.</p>
+  <p>Investigating the flag: PW have a dedicated GLP-1 category page that grounds the claim in authorised nutrient claims — protein for muscle maintenance, fibre for satiety, 24 vitamins and minerals for micronutrient completeness. The individual ingredient claims are legitimate. The "GLP-1 friendly" label itself remains uncharted regulatory territory, and the MHRA angle (positioning a food product as working alongside a prescription medication) introduces a second regulator the tool correctly notes but cannot adjudicate.</p>
+  <p>Outcome: reclassified to WATCHLIST. Appropriate action is legal review, not immediate removal. The claim stays in the P2 queue with a note: <em>"Grounded nutrient claims exist; top-line badge requires legal sign-off on MHRA positioning."</em></p>
+  <div class="callout">This is the human review queue doing exactly what it should. The tool raised a flag it couldn't resolve with confidence. A person investigated and made a call. That decision — and the rationale — is now logged and injected into future runs on GLP-1 adjacent claims.</div>
+</section>
+
+<!-- D5: Human Approval -->
+<section id="d5">
+  <div class="section-number">Deliverable 5</div>
+  <h2>Human Approval Points</h2>
+
+  <p>The system is designed to help a marketer stay on top of their product pages — not to replace them. Every recommendation has a clear point where a human is involved. The report does not ask marketers to review every raw finding: it consolidates repeated audit findings into a shorter action queue, then shows priority, owner, commercial rationale, expected impact, effort, source evidence, and approval controls on each action.</p>
+
+  <h3>Who owns what</h3>
+  <p>Every part of the system needs a named person responsible for it. This is agreed in week one, before anything runs at scale.</p>
+  <table>
+    <tr><th>Area</th><th>Owner</th><th>What they maintain</th><th>Alert channel</th></tr>
+    <tr><td><strong>Compliance</strong></td><td>Regulatory lead (internal or agency)</td><td>compliance_rules.json, EFSA/FSA watcher alerts, claim classifications</td><td>Immediate alert — P0 halts pipeline</td></tr>
+    <tr><td><strong>Brand voice</strong></td><td>Brand / Marketing lead</td><td>Tone of voice standards, approved copy library, vocabulary rules, what-good-looks-like examples</td><td>Review queue — changes need sign-off before taking effect</td></tr>
+    <tr><td><strong>Product / CRO</strong></td><td>E-commerce / Marketing team</td><td>Recommendation acceptance decisions, priority feedback, rubric adjustments</td><td>Approval UI — accept / edit / reject per recommendation</td></tr>
+    <tr><td><strong>Analytics</strong></td><td>Data / Analytics team</td><td>GA4 connection, conversion data, experiment design, measurement sign-off</td><td>Dashboard — placeholder until connected, then live data</td></tr>
+    <tr><td><strong>Tech</strong></td><td>Tech owner</td><td>Extractor health, selector maintenance, API keys, deployment, connector integrations</td><td>Alert on extraction failures, selector degradation, API errors</td></tr>
+  </table>
+
+  <h3>Automated vs assisted</h3>
+  <table>
+    <tr><th>Stage</th><th>Automated</th><th>Human required</th></tr>
+    <tr><td>Extraction, scoring, routing</td><td>Fully automated</td><td>—</td></tr>
+    <tr><td>Compliance PROHIBITED</td><td>Detection automated</td><td>Must clear before proceeding</td></tr>
+    <tr><td>P1 recommendations</td><td>Auto-queued for low-risk technical or pre-approved template changes</td><td>Retroactive override only; customer-facing copy, claims and brand voice changes do not auto-publish</td></tr>
+    <tr><td>P2 recommendations</td><td>Prepared with evidence + rationale</td><td>Review within 48h, accept/edit/reject</td></tr>
+    <tr><td>P3 recommendations</td><td>Flagged as urgent</td><td>Senior/regulatory review within 4h</td></tr>
+    <tr><td>P0 compliance blocks</td><td>Detection automated; pipeline halted</td><td>Regulatory lead must clear before any recommendation ships</td></tr>
+    <tr><td>CMS execution (v1)</td><td>—</td><td>Marketer pastes approved copy</td></tr>
+    <tr><td>CMS execution (v2)</td><td>API-automated for low-risk fields</td><td>Staging preview before live</td></tr>
+  </table>
+
+  <h3>Where the prototype is now</h3>
+  <p>The core pipeline is built and running: extractor, compliance gate, 11-dimension analyser, routing logic, and HTML report output. The dashboard is live at <a href="https://cro.jessetheron.com" target="_blank">cro.jessetheron.com</a> — interviewers can run an analysis directly. The <code>--demo</code> flag also produces a complete styled report without a live URL or API key. The catalogue scanner (Wilson Score baseline across all 107 products via sitemap discovery) is implemented. The report now includes prototype approval controls — approve, edit, reject, post to site, save for later — while the persistent feedback log, Magento writeback and Slack integrations remain v2 scope.</p>
+
+  <h3>Three-tier approval structure</h3>
+
+  <div class="tier-grid">
+    <div class="tier-card p1">
+      <div class="tier-label">Tier 1 — Auto-queue</div>
+      <h3>P1 recommendations</h3>
+      <p>Low-risk, high-confidence, verified evidence. Examples: schema fixes, metadata hygiene, broken extraction/technical fixes, or pre-approved template changes. Customer-facing copy, claims, and brand voice changes do not auto-publish. Human can override retroactively — no friction on the day.</p>
+    </div>
+    <div class="tier-card p2">
+      <div class="tier-label">Tier 2 — Accept / Edit / Reject</div>
+      <h3>P2 recommendations</h3>
+      <p>Claims, H1 copy, trust signals, high-visibility elements, or anything with unverified evidence. Marketer sees: current copy, suggested copy, evidence quote, expected impact, routing rationale. 48h SLA.</p>
+    </div>
+    <div class="tier-card p3">
+      <div class="tier-label">Tier 3 — Escalate</div>
+      <h3>P3 / P0 recommendations</h3>
+      <p>P3 is an urgent high-impact or low-confidence change that goes to a named senior marketer, not the general queue. P0 is stricter: a prohibited compliance claim halts the entire pipeline until the regulatory lead clears it. 4h SLA for P3; immediate halt for P0.</p>
+    </div>
+  </div>
+
+  <h3>How the review works</h3>
+  <p>P2 items open in a review UI — each one shows the current page copy, the suggested change, the exact quote it's based on, the commercial rationale, impact, effort, and three buttons: Accept, Edit, or Reject. Related raw findings are collapsed into a single marketer-facing action, with the merged source recommendations still expandable underneath. Edits are saved exactly as the marketer writes them. In v1, approved copy comes with a copy-to-clipboard button for manual CMS entry. In v2, low-risk non-claim changes like meta descriptions get pushed to Magento automatically after a staging preview.</p>
+
+  <h3>How decisions feed back in</h3>
+  <p>Every decision is logged — what was suggested, what the marketer decided, any edits they made. That log does three things:</p>
+
+  <p><strong>Immediately:</strong> accepted and rejected recommendations become examples in future prompts. Next time the system analyses a greens product's headline, it sees "here's what the team accepted last time, and here's what they rejected." It learns what good looks like for this brand from the team's own calls, not from generic training data.</p>
+
+  <p><strong>Monthly:</strong> acceptance rates per dimension are reviewed. If a certain type of recommendation is accepted 90% of the time, it moves to auto-queue. If something is consistently rejected because it's outside budget or off-brand, it gets deprioritised. The system adjusts to how the team actually works.</p>
+
+  <p><strong>Once analytics is connected:</strong> accepted changes get linked to actual conversion movements on those pages. The system learns what actually moved the needle, not just what seemed like a good idea.</p>
+
+  <div class="callout">
+    <strong>The point of this</strong>
+    Every accept/reject makes the next run better. The team shapes the system through the decisions they're already making — no code changes needed.
+  </div>
+</section>
+
+<!-- D6: Risks -->
+<section id="d6">
+  <div class="section-number">Deliverable 6</div>
+  <h2>Risks &amp; Failure Modes</h2>
+
+  <table>
+    <tr><th>Risk</th><th>Severity</th><th>Mitigation</th></tr>
+    <tr>
+      <td><strong>Hallucinated evidence quotes</strong><br><small>Model invents or paraphrases a quote that isn't on the page</small></td>
+      <td class="risk-high">High</td>
+      <td>Every recommendation must quote the exact text from the page. A quality check then matches that quote back against the page to verify it exists. If it can't be found, the recommendation goes to human review automatically.</td>
+    </tr>
+    <tr>
+      <td><strong>Missing a prohibited claim</strong><br><small>A compliance risk slips through undetected</small></td>
+      <td class="risk-high">High</td>
+      <td>Rules are written and maintained by a person, not interpreted by AI. The system also errs on the side of flagging too much rather than too little — a false alarm is better than a missed regulatory breach.</td>
+    </tr>
+    <tr>
+      <td><strong>PW updates their page layout</strong><br><small>Magento template changes break field extraction</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>A broken field logs a warning and the pipeline continues — it never crashes. The tech owner gets an alert if a field's success rate drops across a scan, so fixes are targeted and quick.</td>
+    </tr>
+    <tr>
+      <td><strong>Can't see images</strong><br><small>Visual recommendations based on alt text and count, not actual image content</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>The system is told explicitly not to guess at image content. Visual scores are given lower confidence automatically, so most visual recommendations go to human review rather than being actioned directly.</td>
+    </tr>
+    <tr>
+      <td><strong>Copy suggestions sound generic</strong><br><small>Recommendations don't sound like PW</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>PW's brand voice is in every prompt. The quality check also looks for suggestions that clash with the brand tone. Any copy-facing recommendation goes to human review (P2) rather than auto-queue.</td>
+    </tr>
+    <tr>
+      <td><strong>Generic or low-value recommendations</strong><br><small>The system produces correct but obvious advice that wastes marketer time</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>Recommendations are consolidated before display, capped into a shorter action queue, and ranked by impact, confidence and effort. Low-value findings stay in the scorecard/rubric evidence rather than becoming marketer actions. Acceptance-rate review catches recommendation types the team repeatedly rejects.</td>
+    </tr>
+    <tr>
+      <td><strong>False confidence</strong><br><small>The system seems certain about something it shouldn't be</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>Confidence is a required output, not optional. The prompt explicitly asks the system to explain when it's unsure. Anything below 0.6 confidence gets escalated regardless of how impactful the recommendation looks.</td>
+    </tr>
+    <tr>
+      <td><strong>Recommendations look sensible but hurt conversion</strong><br><small>A change improves copy quality or trust signalling in theory, but reduces conversion in practice</small></td>
+      <td class="risk-high">High</td>
+      <td>No high-impact customer-facing change auto-publishes. Approved changes are logged against a baseline and checked at T+2w, T+4w and T+8w once analytics is connected. If conversion, add-to-cart or revenue per session drops versus comparable unchanged products, the recommendation type is deprioritised or reverted.</td>
+    </tr>
+    <tr>
+      <td><strong>Feedback loop narrows too much</strong><br><small>Consistent rejection of a valid idea causes the system to stop suggesting it</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>Rejected examples inform future prompts, they don't ban ideas entirely. Monthly acceptance rate reviews check whether patterns reflect genuine quality issues or just operational constraints (e.g. no budget for video).</td>
+    </tr>
+    <tr>
+      <td><strong>Catalogue scores go stale</strong><br><small>Wilson scores reflect old data if not refreshed</small></td>
+      <td class="risk-medium">Low/Medium</td>
+      <td>Labelled as a proxy metric in the dashboard. Refreshed weekly minimum. Products with good scores but no recent reviews (90+ days quiet) are flagged separately.</td>
+    </tr>
+    <tr>
+      <td><strong>Analysis latency is high</strong><br><small>2&ndash;5 minutes per product page is too slow for a responsive tool</small></td>
+      <td class="risk-medium">Medium</td>
+      <td>Prototype runs 11 sequential-in-parallel API calls with no caching. Production path: cache analysis results per URL snapshot (re-run only if page content has changed), use Haiku for deterministic low-reasoning dimensions and Sonnet only where judgement is needed, and pre-run scheduled scans overnight so results are ready before the marketer opens the dashboard. Target: sub-30s for a cached page, 60&ndash;90s for a fresh one.</td>
+    </tr>
+  </table>
+</section>
+
+<!-- D7: Measurement -->
+<section id="d7">
+  <div class="section-number">Deliverable 7</div>
+  <h2>How Success Would Be Measured</h2>
+
+  <p>Success has to be measured in two layers: whether the system produces recommendations the team trusts, and whether approved changes improve commercial outcomes. The prototype can measure the first layer immediately. The second needs GA4/Magento access and a sensible experiment design so we do not fool ourselves with before/after noise.</p>
+
+  <h3>Recommendation quality metrics</h3>
+  <table>
+    <tr><th>Metric</th><th>What it tells us</th><th>How it is measured</th></tr>
+    <tr>
+      <td><strong>Human acceptance rate</strong></td>
+      <td>Whether recommendations are useful enough for marketers to act on.</td>
+      <td>Accept / edit / reject decisions by dimension, owner, product category, tier and priority. Target: acceptance rises over time, with rejected patterns reviewed monthly.</td>
+    </tr>
+    <tr>
+      <td><strong>Edit distance / rewrite rate</strong></td>
+      <td>Whether the system is close to usable output or only directionally right.</td>
+      <td>Track how much approved recommendations are edited before publishing. High edit rate means the rubric or brand voice prompt needs tightening.</td>
+    </tr>
+    <tr>
+      <td><strong>Evidence validity</strong></td>
+      <td>Whether recommendations are grounded in the page rather than invented.</td>
+      <td>Fuzzy match each evidence quote back to extracted page text. Failed matches force P2 review and count against quality.</td>
+    </tr>
+    <tr>
+      <td><strong>Critic flags</strong></td>
+      <td>Whether the analysis contains contradictions, duplicate actions or suspicious evidence.</td>
+      <td><code>critic.py</code> runs after the 11 dimensions; flagged items are surfaced in the report and routed to human review.</td>
+    </tr>
+    <tr>
+      <td><strong>Evaluation set score</strong></td>
+      <td>Whether changes improve the system on known examples, not just on live pages.</td>
+      <td>Create a small labelled set of PW PDPs with expected findings: prohibited claims, weak hero copy, missing trust proof, low-review social proof, off-brand copy. Run it before rubric/prompt changes and compare precision, recall and false-positive rate.</td>
+    </tr>
+  </table>
+
+  <h3>Business outcome metrics</h3>
+  <table>
+    <tr><th>Metric</th><th>Why it matters</th><th>Data source</th></tr>
+    <tr><td><strong>Conversion rate</strong></td><td>Primary proof that PDP changes increase completed purchase.</td><td>GA4 / Magento order data by product URL.</td></tr>
+    <tr><td><strong>Add-to-cart rate</strong></td><td>Best leading indicator for hero, CTA, trust and value-framing changes.</td><td>GA4 ecommerce events.</td></tr>
+    <tr><td><strong>AOV</strong></td><td>Captures whether bundles, subscription framing or size/value guidance improve basket value.</td><td>Magento / GA4 ecommerce revenue.</td></tr>
+    <tr><td><strong>Revenue per session</strong></td><td>Combines conversion rate and AOV; the cleanest commercial metric for prioritisation.</td><td>GA4 + Magento revenue attribution.</td></tr>
+    <tr><td><strong>Secondary diagnostics</strong></td><td>Explains why a result moved: scroll depth, CTA clicks, FAQ opens, review engagement, bounce rate.</td><td>GA4, Hotjar and on-page events.</td></tr>
+  </table>
+
+  <h3>Experimentation without fooling ourselves</h3>
+  <p>Without analytics access, the prototype should not claim revenue lift. It can say "this is structurally likely to help" and rank recommendations by estimated impact based on benchmarks. When GA4 is connected, matched-pair experiments become possible: pick two comparable products (similar tier, category, traffic volume), make the recommended change on one, hold the other static for 4–6 weeks, and compare conversion rates. The control product controls for seasonality and promotion noise. That is the only honest way to attribute a conversion change to a PDP edit without a full A/B testing platform.</p>
+
+  <div class="callout">
+    <strong>The honest note:</strong> The prototype measures recommendation quality. Revenue attribution requires analytics access and an agreed experiment design. Both are in-scope for the first 30 days — not something to retrofit later.
+  </div>
+
+</section>
+
+<!-- D8: First 30 Days -->
+<section id="d8">
+  <div class="section-number">Deliverable 8</div>
+  <h2>First 30 Days</h2>
+
+  <p>The goal of the first 30 days is not to deliver recommendations — it is to make sure the system delivers the right recommendations for this team, this brand, and this stack. That means understanding what is already in place before adding anything new.</p>
+
+  <h3>Week 1 — understand the landscape</h3>
+  <p>Talk to brand, tech, marketing, and the regulatory lead. Find out what analytics and tracking are already running, whether there is an existing CRO process, who owns compliance, and what the Magento setup looks like. Map the connector landscape: GA4, Hotjar, Trustpilot, Richpanel, CRM. None of this is assumed — it is confirmed in the first week so nothing is built on guesswork.</p>
+
+  <h3>Week 2 — calibrate the system to PW</h3>
+  <p>Run the tool against 10–15 live PDPs across tiers and categories. Review the outputs with the marketing team — not to action them yet, but to identify where the system is wrong, where the rubric criteria do not match PW's actual priorities, and where the brand voice profile needs tightening. Every disagreement is a calibration opportunity. Agree on tone standards, what counts as a high-impact change for PW specifically, and which dimensions matter most for this catalogue.</p>
+
+  <h3>Week 3 — compliance first, then quick wins</h3>
+  <p>Run the catalogue scan. Surface any compliance flags across the full product range and route them to the regulatory lead immediately — that is the highest-value output the system can produce in week one of live use. Alongside that, identify 3–5 quick wins with clear evidence and low implementation effort: schema fixes, metadata hygiene, social proof substitutions for low-review products. Get one or two live to prove the pipeline works end to end.</p>
+
+  <h3>Week 4 — get the workflow live</h3>
+  <p>Stand up the approval queue with named owners. Connect the first behavioural data source — GA4 if available, because conversion rate and add-to-cart data immediately changes what gets prioritised. Agree on the experiment design for measuring impact: which products, what pairs, what metrics, what timeline. Set the monthly review cadence for acceptance rates and rubric adjustments.</p>
+
+  <div class="callout">
+    <strong>The underlying principle:</strong> a system calibrated to how this team actually works — their brand, their priorities, their tolerance for risk — will outperform a more technically sophisticated system that was built in isolation. The first 30 days build that fit.
+  </div>
+
+</section>
+
+<!-- Appendix: Running the Tool -->
+<section id="run">
+  <div class="section-number">Appendix</div>
+  <h2>Running the Tool</h2>
+
+  <p>The dashboard is live at <a href="https://cro.jessetheron.com" target="_blank">cro.jessetheron.com</a>. To run the CLI locally, an API key is only needed for live analysis — the <code>--demo</code> flag works without one.</p>
+
+  <p style="margin-bottom:20px;">
+    <a href="https://github.com/JesseTheron/pdp-optimiser-agent" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:#f0c040;color:#0a0f1e;font-size:14px;font-weight:700;padding:8px 16px;border-radius:5px;text-decoration:none;">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#0a0f1e"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub — pdp-optimiser-agent
+    </a>
+  </p>
+
+  <pre><code><span class="cmt"># Install dependencies</span>
+pip install -r requirements.txt
+
+<span class="cmt"># Copy and fill in your API key</span>
+cp .env.example .env
+
+<span class="cmt"># Generate a complete demo report (no API key, no live URL needed)</span>
+python run.py --demo
+
+<span class="cmt"># Analyse a live product page</span>
+python run.py --url https://www.theproteinworks.com/ai-greens
+
+<span class="cmt"># Run the catalogue scan (builds Wilson Score baseline across all PW products)</span>
+python run.py --catalogue
+
+<span class="cmt"># Open the full catalogue dashboard in the browser</span>
+python run.py --dashboard
+
+<span class="cmt"># Log a marketer decision on a recommendation</span>
+python run.py --decide a-01 accept
+python run.py --decide b-02 edit "New headline copy goes here"
+python run.py --decide c-01 reject "Out of scope for this quarter"
+
+<span class="cmt"># View acceptance rate report</span>
+python run.py --feedback</code></pre>
+
+  <p style="margin-top:24px;color:var(--muted);font-size:14px;">Report files are saved to <code>output/</code>. The demo report opens automatically. For live analysis, open the HTML file in any browser — it is fully self-contained with no external dependencies.</p>
+
+</section>
+
+</main>
+</div>
+
+<footer style="background:var(--navy);color:rgba(255,255,255,0.4);text-align:center;padding:24px;font-size:13px;">
+  Generated by PW PDP Optimisation Agent v0.1 &mdash; Jesse Theron &mdash; 2026
+</footer>
+
+<script>
+  // Scrollspy — highlight the active sidebar nav link based on scroll position
+  (function() {
+    const sections = document.querySelectorAll('section[id], div[id="summary"]');
+    const navLinks = document.querySelectorAll('.sidebar nav a');
+
+    function getActiveId() {
+      const scrollY = window.scrollY + 120;
+      let activeId = null;
+      sections.forEach(function(section) {
+        if (section.offsetTop <= scrollY) {
+          activeId = section.id;
+        }
+      });
+      return activeId;
+    }
+
+    function updateActive() {
+      const activeId = getActiveId();
+      navLinks.forEach(function(link) {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          if (href === '#' + activeId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+    updateActive();
+  })();
+</script>
+
+</body>
+</html>

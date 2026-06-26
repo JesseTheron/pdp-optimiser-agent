@@ -1,0 +1,255 @@
+{
+  "version": "2026-06-prototype",
+  "purpose": "Directional benchmark context for DTC supplement PDP analysis. This is injected into all dimension prompts as external context, not treated as PW analytics.",
+  "source_quality": {
+    "status": "prototype_directional",
+    "sources": [
+      "Baymard Institute ecommerce UX research",
+      "Nielsen Norman Group ecommerce UX research",
+      "Yotpo review and social proof research",
+      "Forge Digital / 1Center / Foundry CRO public DTC benchmark references",
+      "Public comparator review of AG1, Ritual, Huel, MyProtein and Bulk PDP patterns"
+    ],
+    "caveat": "Figures are useful for prototype prioritisation and prompt calibration only. Production should replace or validate these with GA4, Magento, Hotjar, Richpanel, CRM and controlled experiment outcomes.",
+    "prompt_instruction": "Use these benchmarks as directional context. Do not claim a quantified uplift for a recommendation unless PW analytics or an experiment result supports it."
+  },
+  "conversion_benchmarks": {
+    "avg_wellness_pdp_conversion": 0.021,
+    "top_10pct_conversion": 0.068,
+    "mobile_wellness_share": 0.73,
+    "above_fold_scroll_depth": 0.57,
+    "production_replacement": "GA4 conversion rate, add-to-cart rate, checkout completion, device split, paid/organic channel split and product-level revenue per session."
+  },
+  "trust_and_social_proof": {
+    "trust_signal_lift_directional": 1.27,
+    "social_proof_lift_directional": 0.89,
+    "review_credibility_threshold": 50,
+    "review_thresholds": {
+      "0": {
+        "label": "missing",
+        "interpretation": "No product-level social proof. Use site-wide proof and start review collection."
+      },
+      "1-9": {
+        "label": "critical",
+        "interpretation": "Low count can reduce confidence if displayed prominently. Substitute stronger site-wide proof."
+      },
+      "10-49": {
+        "label": "weak",
+        "interpretation": "Some proof exists, but it is not yet robust. Pair with 500m shakes, 50k Trustpilot reviews, awards or expert credentials."
+      },
+      "50-199": {
+        "label": "credible",
+        "interpretation": "Product-level review count is usable. Prioritise review recency, specificity and outcome language."
+      },
+      "200+": {
+        "label": "strong",
+        "interpretation": "Product-level social proof should be visible near the CTA and in the body."
+      }
+    },
+    "review_content_benchmark": "Specific outcome reviews are more persuasive than generic praise. Prefer review excerpts that mention taste, digestion, energy, satiety, mixability, routine fit or repeat purchase.",
+    "low_review_substitutes": [
+      "500m shakes sold",
+      "50,000+ Trustpilot reviews",
+      "2.5m customers globally",
+      "50+ industry awards",
+      "PW Campus / in-house manufacturing proof",
+      "Qualified expert review where applicable"
+    ],
+    "anti_pattern": "Showing a low product review count as the main trust signal, especially on newer launches, can make the product look unproven."
+  },
+  "pdp_structure_benchmark": {
+    "recommended_order": [
+      "Hero: product, category, primary benefit, price and CTA",
+      "Outcome-led benefits in plain language",
+      "Trust proof appropriate to review maturity",
+      "Ingredient/formula explanation with amounts and rationale",
+      "Objection handling: taste, price, efficacy, suitability, delivery",
+      "How to use / routine fit",
+      "Product-specific FAQ",
+      "Final CTA with value reassurance"
+    ],
+    "above_fold_required_elements": [
+      "Product name and category",
+      "Primary customer outcome",
+      "Price or entry price",
+      "CTA",
+      "Credible trust signal",
+      "Delivery or value reassurance where available"
+    ],
+    "scan_reading_rules": [
+      "Avoid long unbroken paragraphs",
+      "Use standalone benefit bullets where claims need to be extractable",
+      "Keep ingredient lists separate from customer outcomes",
+      "Put objections before the visitor has to leave the page to answer them"
+    ],
+    "mobile_priority": "Treat mobile as the harder default test. CTA visibility, sticky purchase controls and compressed proof hierarchy matter more than desktop layout polish."
+  },
+  "category_benchmarks": {
+    "protein_powder": {
+      "buyer_objections": [
+        "taste",
+        "mixability",
+        "protein per serving",
+        "calories and macros",
+        "flavour range",
+        "price per serving",
+        "difference between tiers"
+      ],
+      "expected_modules": [
+        "tier comparison",
+        "protein per serving",
+        "how to use",
+        "flavour guidance",
+        "cost per serving",
+        "review snippets about taste and mixability"
+      ],
+      "proof_style": "Mature product reviews and repeat-purchase proof should carry more weight than generic brand proof.",
+      "pw_specific_angle": "Use the 360 Innovation framework and in-house production story to explain why the formula is different, not just what is in it."
+    },
+    "greens_superfood": {
+      "buyer_objections": [
+        "taste",
+        "does it actually work",
+        "what each ingredient does",
+        "claim credibility",
+        "routine fit",
+        "price per day"
+      ],
+      "expected_modules": [
+        "honest taste framing",
+        "ingredient blend explanation",
+        "authorised claim wording",
+        "expert or formulation rationale",
+        "serving routine",
+        "site-wide proof if product reviews are low"
+      ],
+      "proof_style": "Institutional credibility, ingredient transparency and expert rationale matter when product review count is immature.",
+      "pw_specific_angle": "Use PW Campus, CPO/formulation rationale and public scale proof to compensate where product-level reviews are still building."
+    },
+    "vitamins_supplements": {
+      "buyer_objections": [
+        "dosage",
+        "ingredient form",
+        "claim legality",
+        "who it is suitable for",
+        "interaction or suitability caveats",
+        "quality assurance"
+      ],
+      "expected_modules": [
+        "authorised claim wording",
+        "dosage context",
+        "ingredient form",
+        "qualified expert review",
+        "certification or quality proof",
+        "suitable/not suitable guidance"
+      ],
+      "proof_style": "Compliance-safe specificity beats broad wellness promises.",
+      "pw_specific_angle": "Use qualified credentials and manufacturing quality control rather than vague health outcome claims."
+    },
+    "snacks_bars_food": {
+      "buyer_objections": [
+        "taste",
+        "texture",
+        "macros",
+        "sugar content",
+        "satiety",
+        "price per bar or serving"
+      ],
+      "expected_modules": [
+        "taste and texture proof",
+        "macro callouts",
+        "clear flavour options",
+        "bundle value",
+        "review excerpts about repeat purchase"
+      ],
+      "proof_style": "Sensory reviews are unusually important because taste drives repeat purchase.",
+      "pw_specific_angle": "Use real customer taste language and avoid over-polished superlatives when reviews are mixed."
+    },
+    "accessories": {
+      "buyer_objections": [
+        "capacity",
+        "durability",
+        "cleaning",
+        "compatibility",
+        "delivery economics"
+      ],
+      "expected_modules": [
+        "dimensions and capacity",
+        "use case photos",
+        "cleaning instructions",
+        "bundle/cross-sell prompts"
+      ],
+      "proof_style": "Practical detail matters more than brand narrative.",
+      "pw_specific_angle": "Position accessories as routine enablers and attach them to relevant product journeys."
+    }
+  },
+  "competitor_patterns": {
+    "ag1": {
+      "useful_patterns": [
+        "Premium subscription framing",
+        "Institutional credibility instead of relying on low product review counts",
+        "Clear routine fit and daily-use positioning",
+        "Strong formulation/research story"
+      ],
+      "adaptation_note": "Do not copy AG1's premium health-claim style directly. Adapt the structure: product value, routine, formulation rationale, proof, FAQ."
+    },
+    "ritual": {
+      "useful_patterns": [
+        "Ingredient traceability",
+        "Why this amount / why this form explanation",
+        "Clean-label clarity",
+        "Plain-language science"
+      ],
+      "adaptation_note": "Best comparator for ingredient transparency and supplement credibility modules."
+    },
+    "huel": {
+      "useful_patterns": [
+        "Cost-per-meal framing",
+        "Convenience and routine positioning",
+        "Subscription economics",
+        "Nutrition completeness explained simply"
+      ],
+      "adaptation_note": "Useful where PW sells meal replacements, breakfast shakes, complete meals or convenience-led nutrition."
+    },
+    "myprotein_bulk": {
+      "useful_patterns": [
+        "Price pressure",
+        "Range breadth",
+        "Promotion mechanics",
+        "Simple macro-led comparison"
+      ],
+      "adaptation_note": "Use as price/category pressure context, not as the target brand voice."
+    }
+  },
+  "recommendation_impact_guidance": {
+    "high": [
+      "Compliance breach or legally risky claim",
+      "Missing or misleading primary benefit above fold",
+      "Low review count displayed without compensating proof",
+      "No clear reason to buy direct when Amazon or other channels compete",
+      "Price/value objection unanswered near CTA"
+    ],
+    "medium": [
+      "Missing schema or FAQ markup",
+      "Weak ingredient-to-benefit explanation",
+      "No cost-per-serving or subscription saving on PDP",
+      "Generic brand voice where PW has a stronger ownable proof point",
+      "No product-specific FAQ"
+    ],
+    "low": [
+      "Minor copy tightening",
+      "Section ordering improvement where all required content already exists",
+      "Additional supporting proof below the fold",
+      "Cosmetic formatting improvement"
+    ]
+  },
+  "legacy_flat_fields": {
+    "avg_wellness_pdp_conversion": 0.021,
+    "top_10pct_conversion": 0.068,
+    "trust_signal_lift": 1.27,
+    "social_proof_lift": 0.89,
+    "mobile_wellness_share": 0.73,
+    "review_credibility_threshold": 50,
+    "above_fold_scroll_depth": 0.57
+  }
+}

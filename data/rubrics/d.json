@@ -1,0 +1,146 @@
+{
+  "dimension_id": "d",
+  "name": "Customer Objections",
+  "weight": 6,
+  "pw_context": "Customer objections vary by category, so this rubric should use the product category and review evidence before deciding what matters most. For greens and functional supplements, taste, efficacy, claim credibility and routine fit are often decisive. For protein, taste, mixability, macros and price per serving dominate. For snacks, taste and texture usually drive repeat purchase. AI Greens remains the prototype example: the page claims 'incredible taste' while public reviews describe an earthy or difficult taste, creating an active trust problem rather than a missing-copy problem. The general rule is: never let PDP claims contradict review evidence.",
+  "criteria": [
+    {
+      "criterion": "Price contextualised with cost-per-serving, value framing, or comparison",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check body_text for cost-per-serving calculation, price-per-day, or value vs alternatives statement. A price of £34.99 with no per-serving context is harder to evaluate than '£34.99 — just £1.16 per day'. The latter frames the decision correctly.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Sensory or usage objections addressed proactively and honestly  no contradiction between page claims and review evidence",
+      "type": "binary",
+      "points": 3,
+      "assessment": "Use category_objection_map and review_analysis to identify the most important sensory or usage objection for this product. For greens this is often taste; for protein it may be taste or mixability; for snacks it may be taste or texture; for accessories it may be durability or cleaning. If the page makes a superlative claim ('incredible taste', 'amazing flavour', 'best texture') and reviews contradict it, score NOT_MET because the page is creating a trust problem. Score PARTIALLY_MET if the objection is mentioned but not handled honestly. Score MET if the page gives honest framing and practical mitigation, such as mixing suggestions or suitability guidance.",
+      "evidence_source": [
+        "page_data",
+        "review_analysis",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Efficacy evidence present: dosages, studies cited, named expert with credentials",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check body_text for specific dosage amounts tied to effects, citation of research, or expert endorsement with verifiable credentials. Kyle Crowley's quote ('Nothing is added into our products unless the data is there to support it') is a strong efficacy signal IF his correct title (CPO) is used. A quote from 'our lead nutritionist' is weaker than the same quote from 'Kyle Crowley, Chief Product Officer'. PW's 360 Innovation framework (ingredient quality, bioavailability, taste, real-life use) is not mentioned on the PDP — it should be.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Self-selection guidance present — helps visitor determine if this product is right for them",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check body_text for explicit suitability guidance. 'This is for you if...' or 'Ideal if you...' or 'Not suitable for...' all score MET. A page that leaves the visitor to figure out their fit alone scores NOT_MET. Note: PW has a product quiz (Typeform, off-site) — its absence from PDPs is a missed self-selection tool.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "PW's 3-month review lag acknowledged as context where review count is low",
+      "type": "binary",
+      "points": 1,
+      "assessment": "If review_count < 50 and the product is not clearly a new launch, note that PW's review publication lag may explain the low count. This is context for prioritisation, not an excuse to show weak proof prominently. If review_count >= 50, treat this criterion as MET.",
+      "evidence_source": [
+        "page_data",
+        "review_analysis"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": true
+    }
+  ],
+  "benchmark_note": "Silence on price, sensory experience, efficacy and suitability leaves the visitor to resolve objections alone. The prototype example is AI Greens: an 'incredible taste' claim contradicted by review language should be reframed honestly rather than intensified. Category benchmarks in data/benchmarks/dtc_supplement.json define which objections matter most by product type.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  },
+  "category_objection_map": {
+    "protein_powder": [
+      "taste",
+      "mixability",
+      "protein per serving",
+      "macros",
+      "flavour choice",
+      "price per serving"
+    ],
+    "greens_superfood": [
+      "taste",
+      "does it work",
+      "ingredient purpose",
+      "claim credibility",
+      "routine fit",
+      "price per day"
+    ],
+    "vitamins_supplements": [
+      "dosage",
+      "ingredient form",
+      "authorised claim wording",
+      "suitability",
+      "quality assurance"
+    ],
+    "snacks_bars_food": [
+      "taste",
+      "texture",
+      "macros",
+      "sugar",
+      "satiety",
+      "price per bar"
+    ],
+    "accessories": [
+      "capacity",
+      "durability",
+      "cleaning",
+      "compatibility",
+      "delivery economics"
+    ]
+  }
+}

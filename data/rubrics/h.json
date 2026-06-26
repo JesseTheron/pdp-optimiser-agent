@@ -1,0 +1,650 @@
+{
+  "dimension_id": "h",
+  "name": "DTC Benchmark",
+  "weight": 10,
+  "pw_context": "AG1 and Ritual define what supplement DTC buyers now expect. Average wellness PDP converts at 2.1%; top 10% converts at 6.8%. The gap is explained almost entirely by above-fold completeness, CTA clarity, subscription surfacing, and trust signal placement. 73% of wellness purchases originate on mobile — mobile is the harder and more important test. This dimension is structured into six sub-areas (h1-h6) because the failure modes differ: a page can have a perfect hero and a broken subscription mechanic. Sub-area scores are averaged for the overall dimension score.",
+  "sub_areas": [
+    {
+      "sub_area": "h1",
+      "name": "Above-fold completeness",
+      "note": "The above-fold is the single most important real estate on any PDP. Every conversion-critical element must be present without scrolling. Mobile (375px viewport) is the primary test — 73% of wellness purchases originate on mobile.",
+      "criteria": [
+        {
+          "criterion": "Product name visible above fold (desktop)",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check H1 presence and product_name field. H1 should match or closely mirror the product name.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Primary benefit statement visible above fold (desktop)",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check first h2 or tagline text near H1. A sub-heading that is a marketing slogan rather than a benefit statement does not score MET.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Price visible above fold (desktop)",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check price field — presence indicates it is on the page; placement above fold requires structural inference from h2s order and body_text position.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "CTA (add to cart / subscribe) visible above fold (desktop)",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text for 'add to cart', 'buy now', or subscribe button text appearing early in the page structure.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "At least one trust signal visible above fold (rating, certification, guarantee)",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check star_rating presence and body_text for above-fold trust language. Note: if review_count < 50, a visible rating may be a trust risk rather than a trust signal — flag this rather than scoring it positively.",
+          "evidence_source": [
+            "page_data",
+            "review_analysis",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "Sticky or repeated CTA present as user scrolls (mobile pattern)",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text and source structure for sticky add-to-cart, floating CTA, or repeated CTA button at multiple scroll depths. Absence on mobile is a significant conversion gap.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "No interstitial pop-up blocking product info on initial mobile load",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Flag if body_text or source contains pop-up, overlay, or modal elements that fire on load before the visitor has seen the product. Cannot be verified from static source alone — reduce confidence and note the limitation.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        }
+      ]
+    },
+    {
+      "sub_area": "h2",
+      "name": "Information hierarchy",
+      "note": "High-performing wellness PDPs follow a predictable flow. Brands following AG1's hierarchy see materially higher conversion than those using ad-hoc organisation. AI Greens current order: hero + CTA → reviews (too early, before trust built) → what is it → benefits → ingredients → nutritionist quote → FAQs → more reviews. Correct order: hero → benefits → social proof → ingredient detail → FAQ → final CTA.",
+      "criteria": [
+        {
+          "criterion": "Page flows in the correct conversion hierarchy: hero → benefits → social proof → ingredient detail → FAQ → final CTA",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check h2s order against the expected hierarchy. Reviews appearing before benefits is a specific failure mode observed on AI Greens — social proof before trust context is established does not convert.",
+          "evidence_source": [
+            "page_data",
+            "review_analysis",
+            "body_text"
+          ],
+          "category_applicability": [
+            "greens_superfood"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "CTA accessible at every major scroll stop — no dead ends",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check for repeated CTA language in body_text sections throughout the page, not just above fold.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "FAQ section present with product-specific questions (not generic brand FAQ)",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check has_faq and body_text for product-specific Q&A. Generic FAQs about PW as a brand do not score MET — questions must address this specific product.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "Key content not hidden in tabs (ingredients, nutrition, reviews)",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check h2s and body_text structure. Tabs hide content that most visitors won't click. If ingredients, certifications, or reviews are tab-gated, score NOT_MET.",
+          "evidence_source": [
+            "page_data",
+            "review_analysis",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        }
+      ]
+    },
+    {
+      "sub_area": "h3",
+      "name": "CTA and value communication",
+      "note": "The CTA is where intent becomes purchase. Generic button text, buried subscription options, and missing price context all reduce conversion at the final step. AG1 leads with subscription saving above the fold. PW typically surfaces subscription savings at checkout — a missed opportunity on the PDP.",
+      "criteria": [
+        {
+          "criterion": "CTA text is specific and benefit-led (not just 'Add to Cart')",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text for CTA button copy. 'Add to Cart' scores NOT_MET. 'Start your greens journey', 'Get AI Greens today', or similar benefit-adjacent language scores MET.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "greens_superfood"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Subscription option visible on PDP with saving amount stated",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check subscription_available field and body_text for subscription copy with a specific saving percentage or amount. 'Subscribe & save' without a stated saving scores PARTIALLY_MET. Subscription not mentioned on PDP at all scores NOT_MET.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "Cost per serving shown explicitly on PDP",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text for 'per serving', 'per day', or per-unit cost breakdown. Helps justify price and reduces sticker shock.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Money-back guarantee stated with number of days near CTA",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text for guarantee language with a specific day count (e.g. '30-day money-back guarantee'). Guarantee buried in footer does not score MET — must be near the purchase decision point.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Shipping cost or timeline visible on PDP",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for delivery information. Hidden shipping cost is a known cart abandonment driver.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Default variant selection presents the most accessible or best-value entry point — not the most expensive total price",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check the price field from extraction — this reflects the default-selected variant on page load. If the price is a large absolute figure (e.g. £130 for the 4.8kg bulk option defaulting on page load), the visitor faces immediate sticker shock before they have decided they want the product. If the price reflects the smallest/most expensive per-unit option, the cost-per-serving looks high. The optimal default is typically the middle option or the one badged 'best seller'. Check body_text for variant size/price options and assess whether the default shown in the price field creates sticker shock or accurately represents the typical entry purchase. Score NOT_MET if the default is the largest (highest total price) or if no per-serving cost context is shown alongside the displayed price.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": true
+        }
+      ]
+    },
+    {
+      "sub_area": "h4",
+      "name": "Visual content",
+      "note": "Visuals do 80% of the selling. A gallery of product tubs on white backgrounds tells the visitor nothing. High-converting supplement PDPs use video, lifestyle imagery, and ingredient visualisations. Note: visual assessment is limited without vision API — flag confidence accordingly.",
+      "criteria": [
+        {
+          "criterion": "Hero image shows product in context or use — not just packaging on white background",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Infer from image_urls and image filenames where possible. Note high confidence penalty if vision API is not available — cannot verify from URL alone.",
+          "evidence_source": [
+            "page_data",
+            "image_urls"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Video present on page (gallery, embedded, or background)",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check has_video field. Note: PW has a manufacturing facility walkthrough video on /about-us that is not on any product page. If has_video is False, recommend embedding or linking the facility video as an authentic trust and engagement asset.",
+          "evidence_source": [
+            "page_data",
+            "image_urls"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "Minimum 5 images in gallery",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check image_count field. Below 5 is insufficient to tell a visual story.",
+          "evidence_source": [
+            "page_data",
+            "image_urls"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "At least one lifestyle image with human presence (not just product photography)",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Infer from image filenames and count. Flag confidence reduction if unable to verify from source alone.",
+          "evidence_source": [
+            "page_data",
+            "image_urls"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Ingredient or formula visualised graphically (icon grid, infographic, not just text list)",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for icon grids, infographic references, or visual ingredient breakdowns. Ritual uses this effectively. A text-only ingredient list scores NOT_MET.",
+          "evidence_source": [
+            "page_data",
+            "image_urls",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        }
+      ]
+    },
+    {
+      "sub_area": "h5",
+      "name": "Trust signals and social proof",
+      "note": "Trust signal impact: +127% conversion lift. Social proof impact: +89%. Both only effective when placed correctly AND when credible for the product's review maturity. See dimension e for full trust signal assessment — this sub-area focuses on placement and combination.",
+      "criteria": [
+        {
+          "criterion": "Review display appropriate to maturity: count shown only if >= 50, site-wide proof substituted if below",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Cross-reference review_count. If < 50 and low count is displayed without a compensating site-wide signal (500m shakes, 50k Trustpilot), score NOT_MET. This is the most common trust signal failure on PW PDPs.",
+          "evidence_source": [
+            "page_data",
+            "review_analysis"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": true
+        },
+        {
+          "criterion": "Third-party certification badges visible above fold or near CTA",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Placement matters as much as presence. Check that certifications appear near the purchase decision, not only in the footer or a hidden tab.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "At least one review quotes a specific health outcome (not just 'great product')",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for review excerpts. Reviews mentioning specific outcomes ('lost 11lb in 4 weeks', 'gut health improved within a week') generate 2.8x more conversion influence than generic praise.",
+          "evidence_source": [
+            "page_data",
+            "review_analysis",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Press or media mentions present if applicable ('as seen in')",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for media mentions. PW has featured in Men's Health, various health publications. If these exist and are not on the page, flag as unused credibility.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        }
+      ]
+    },
+    {
+      "sub_area": "h6",
+      "name": "Supplement-specific conventions",
+      "note": "AG1 and Ritual have defined what informed supplement buyers now expect. These elements are the difference between a page that converts informed buyers and one that only converts people who've already decided. PW's in-house manufacturing story and ingredient transparency are directly relevant here.",
+      "criteria": [
+        {
+          "criterion": "'What's in each serving' section with named ingredients and amounts",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text and h2s for serving/ingredient breakdown section. A nutrition panel image is not sufficient — the content must be readable in body text.",
+          "evidence_source": [
+            "page_data",
+            "image_urls",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Each key ingredient explained with its purpose or benefit (not just listed)",
+          "type": "binary",
+          "points": 2,
+          "assessment": "Check body_text for ingredient-to-benefit mapping. 'Antioxidant Greens & Superfruit Blend (4459mg): Featuring powerhouse ingredients like spinach, spirulina...' is a list, not an explanation — scores NOT_MET. 'Spirulina (500mg): A complete protein source with all essential amino acids, plus iron and B12 for energy metabolism' scores MET.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Ingredient sourcing or quality transparency mentioned",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for sourcing language. PW can credibly reference in-house quality control, raw ingredient testing, and supply chain traceability — all verified from public sources. Ritual built its brand on this. PW has the substance but rarely states it on PDPs.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "'Suitable for / not suitable for' guidance present",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for suitability guidance: dietary compatibility (vegan, gluten-free), who it's designed for, any contraindications. Helps visitor self-select and reduces returns.",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "Clean-label messaging present ('what you won't find in here')",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text for absence-of-nasties claims. Ritual's 'no shady extras' format is highly effective for informed buyers. Check that any such claims are specific (no artificial colours, no proprietary blends) rather than generic ('natural ingredients').",
+          "evidence_source": [
+            "page_data",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements",
+            "snacks_bars_food",
+            "accessories"
+          ],
+          "deterministic_candidate": false
+        },
+        {
+          "criterion": "No walls of unbroken text — paragraphs short or bulleted for scan reading",
+          "type": "binary",
+          "points": 1,
+          "assessment": "Check body_text structure. Paragraphs longer than 4 sentences without visual breaks score NOT_MET. Supplement buyers scan before they read.",
+          "evidence_source": [
+            "page_data",
+            "image_urls",
+            "body_text"
+          ],
+          "category_applicability": [
+            "protein_powder",
+            "greens_superfood",
+            "vitamins_supplements"
+          ],
+          "confidence_cap": 0.65,
+          "deterministic_candidate": false
+        }
+      ]
+    }
+  ],
+  "scoring_note": "Score each sub-area independently: (points awarded / total possible) * 10. Overall h dimension score = average of h1-h6 sub-area scores. This preserves granularity — a page can score 9/10 on h1 (above-fold) and 2/10 on h3 (CTA value communication). Both facts are actionable.",
+  "benchmark_note": "Average wellness PDP converts at 2.1%; top 10% DTC supplement pages convert at 6.8%. Mobile wellness purchases: 73%. Source: Forge Digital, 1Center, Foundry CRO 2026. AG1 content hierarchy: product → value for user → how to use → recommendations → formulation story → proof (research team) → FAQs → benefits. AI Greens current order is roughly: hero + CTA → reviews (premature) → what is it → benefits → ingredients → nutritionist quote → FAQs → more reviews.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

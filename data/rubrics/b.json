@@ -1,0 +1,100 @@
+{
+  "dimension_id": "b",
+  "name": "Benefit Hierarchy",
+  "weight": 8,
+  "pw_context": "PW's AI Greens benefit section reads closer to a nutrition label than a conversion page: 'Antioxidant Greens & Superfruit Blend (4459mg): Featuring powerhouse ingredients like spinach, spirulina...' — this is ingredient-led, not outcome-led. The right order for supplement DTC is: efficacy first (what it does for you), convenience second (easy to use, one scoop), ingredients third (what's in it and why). The page currently reverses this — ingredients appear before outcomes.",
+  "criteria": [
+    {
+      "criterion": "Benefits written as customer outcomes, not ingredient or feature descriptions",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check benefit bullets/sections. 'Contains spirulina (500mg)' is an ingredient. 'Spirulina provides complete protein and B12 to support energy metabolism' is an outcome. 'Antioxidant Greens & Superfruit Blend (4459mg)' is a feature. 'Protects your cells from oxidative stress, supporting long-term health' is an outcome. Score MET only if the majority of benefit statements are framed as what the customer experiences, not what the product contains.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Most emotionally resonant benefit listed first",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check the order of benefits. For a greens supplement, the most resonant benefits are energy, gut health, and immune support — outcomes customers notice and care about. Ingredient blend names, format details ('in one scoop'), or serving sizes are not resonant benefits. If the first benefit bullet is an ingredient list or a format description, score NOT_MET.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "No benefit that is purely an ingredient name or gram weight with no outcome attached",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Scan benefit list for bare ingredient names with no stated effect. 'Spinach, spirulina, wheatgrass' with no explanation of what they do scores NOT_MET for this criterion. Every ingredient mention should have a purpose attached.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Copy written from the customer's perspective, not the product's perspective",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check pronoun use and framing throughout benefit copy. 'It contains 69 ingredients' is product perspective. 'You get 69 hand-selected ingredients to cover every gap in your diet' is customer perspective. Majority of benefit copy should use 'you' framing.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Trustpilot customer outcome language mirrored in benefit copy",
+      "type": "binary",
+      "points": 1,
+      "assessment": "PW's own Trustpilot reviews reveal the real outcomes customers care about: energy, gut health, no bloating, taste, mixing quality, visible results. Check whether the PDP benefit copy reflects these actual customer-reported outcomes, or whether it reflects internal product team priorities. Alignment between review language and benefit copy signals authentic claims. Misalignment is a missed opportunity.",
+      "evidence_source": [
+        "page_data",
+        "review_analysis",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "Supplement DTC research: efficacy first, convenience second, ingredients third. The failure mode on AI Greens is a benefit section that reads like a nutrition panel — gram weights, blend names, no explanation of what they do for the person. AG1 leads with 'Comprehensive, all-in-one nutrition to power your health'. Ritual leads with 'Made traceable for a reason'. Both lead with a promise to the customer, not a list of what's in the tin.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

@@ -1,0 +1,292 @@
+{
+  "version": "2026-06",
+  "source": "Live site audit — theproteinworks.com. Pages reviewed: AI Greens, Whey Protein 360 GOLD, cross-referenced with research.md.",
+  "note": "This documents what currently exists on PW PDPs, not what should exist. Used as baseline to measure against. Needs team validation before becoming a mandatory standard.",
+  "universal_elements": {
+    "description": "These appear on every reviewed PW PDP. An agent finding these absent should flag them.",
+    "present_on_all": [
+      "H1 product name (though format varies — not always benefit-led)",
+      "Intro paragraph explaining what the product is",
+      "Benefit/feature checklist with checkmarks (green check_circle icons)",
+      "Nutritional Information tab (hidden behind button click)",
+      "Ingredients Information tab (hidden behind button click)",
+      "FAQ section with product-specific questions",
+      "Reviews section (Trustpilot-powered, count shown regardless of volume)",
+      "Customers Also Viewed section",
+      "Related Categories section",
+      "Site-wide ticker: '500m Shakes sold', '50,000 Trustpilot reviews', 'FREE delivery over £60'",
+      "Footer with full nav, payment methods (Visa, Mastercard, PayPal, Klarna, Apple Pay, Google Pay)",
+      "Live chat (Richpanel widget)"
+    ],
+    "absent_from_all": [
+      "Manufacturing story (PW Campus, Liverpool, in-house) in product body — only in nav/about",
+      "Named expert credentials with regulated UK titles (Registered Dietitian, Registered Nutritionist)",
+      "Price guarantee or money-back guarantee stated near CTA",
+      "Subscription saving amount shown on PDP (subscription exists but saving only shown at checkout)",
+      "Cost per serving shown explicitly in body (exists in variant selector but not as a callout)",
+      "Site-wide social proof (50k Trustpilot, 500m shakes) in product body — only in ticker",
+      "Award badges specific to this product on the PDP",
+      "Ingredient sourcing transparency (where ingredients come from)"
+    ]
+  },
+  "categories": {
+    "protein_powder": {
+      "example_pages": [
+        "whey-protein-360",
+        "diet-protein-360"
+      ],
+      "review_maturity": "HIGH — flagship products have 500-1000+ reviews",
+      "tier_system_used": true,
+      "tier_note": "Best-in-class protein PDPs include a BLACK/GOLD/PLATINUM comparison table showing price per serving, protein content, and feature differences. This is a strong conversion asset — it justifies the upgrade and helps the visitor self-select.",
+      "category_specific_present": [
+        "Tier designation (BLACK/GOLD/PLATINUM) displayed prominently in H1",
+        "Tier comparison table (3 tiers side by side: best price / best value / best rated)",
+        "360 Concept explanation ('What Makes Us Different' section)",
+        "Manufacturing reference ('produced in our state-of-the-art innovation centre in the UK')",
+        "3-step how-to guide with visuals (Scoop it / Add it / Shake it)",
+        "GLP-1 friendly flag (present on GOLD tier products)",
+        "Protein per serving and calorie data visible in comparison table",
+        "Flavour count mentioned in benefit checklist"
+      ],
+      "category_specific_absent": [
+        "Subscription saving amount on PDP",
+        "Money-back guarantee near CTA",
+        "Expert credential with regulated UK title",
+        "Specific award badges on PDP",
+        "In-house manufacturing detail beyond 'innovation centre in the UK'"
+      ],
+      "content_hierarchy_observed": "Intro → What Makes Us Different (360 Concept) → Premium Protein section (feature benefits) → GOLD Innovation checklist → How to Make (3-step) → Tier comparison table → FAQ → Reviews",
+      "cro_notes": "The tier comparison table is the single strongest conversion asset on these pages — it educates, justifies the premium, and lets the visitor self-select. The 3-step how-to reduces perceived effort. 910 reviews on Whey Protein 360 means social proof is working."
+    },
+    "greens_superfood": {
+      "example_pages": [
+        "ai-greens"
+      ],
+      "review_maturity": "LOW — AI Greens has 32 reviews (3-month publication lag likely contributing)",
+      "tier_system_used": false,
+      "tier_note": "AI Greens has NO tier designation. This is a gap — the tier system is one of PW's strongest positioning tools and AI Greens doesn't use it. Either it pre-dates the tier system or hasn't been categorised.",
+      "category_specific_present": [
+        "Health benefit count ('172 Health Benefits')",
+        "Benefit sections by health outcome (Energy, Immune, Gut, Mental Clarity)",
+        "Ingredient blend breakdown (5 named blends with mg weights)",
+        "Video content (play button present — rare on PW PDPs)",
+        "Expert quote (Kyle Crowley — incorrectly titled 'lead nutritionist', should be CPO)",
+        "Mixing suggestions in FAQ",
+        "Vegan/GMO-free callout in benefit checklist",
+        "Probiotics/digestive enzyme callout"
+      ],
+      "category_specific_absent": [
+        "Tier designation (no BLACK/GOLD/PLATINUM)",
+        "In-house manufacturing mention anywhere in body",
+        "Honest taste framing (page claims 'incredible taste'; FAQ says 'clean and fresh taste with hints of pineapple' — reviews contradict both)",
+        "Cost per serving callout",
+        "Tier comparison table",
+        "Regulated expert credentials (Kyle is called 'lead nutritionist' not CPO)",
+        "500m shakes / 50k Trustpilot in body (only in site ticker)"
+      ],
+      "compliance_flags_observed": [
+        "'172 Health Benefits' — unsubstantiated aggregate claim, HIGH risk",
+        "'Boosts gut health' language — PROHIBITED without specific authorised wording",
+        "'Enhancing focus and mental clarity' — cognitive claim needs specific nutrient + dose",
+        "'Strengthen your body's natural defences' — immune claim needs specific nutrient",
+        "'Incredible taste' — ASA/CAP risk given contradicting review evidence"
+      ],
+      "content_hierarchy_observed": "What is it (intro) → Nutrition Highlights checklist → Wellness/benefit sections (172 benefits, Energy, Immune, Gut, Focus, Vegan) → Ingredients tabs → Video → Ingredients blends detail → Expert quote → FAQ → Reviews",
+      "cro_notes": "The benefit sections are health-outcome led, which is correct for this category. The core problems: no tier, wrong expert title, taste dishonesty, very low review count with no site-wide compensating proof in the body, compliance risks throughout. The video is a genuine asset — rare on PW PDPs."
+    },
+    "vitamins_supplements": {
+      "example_pages": [
+        "super-greens-gold"
+      ],
+      "review_maturity": "ADEQUATE to HIGH (Super Greens GOLD won Health & Wellbeing Award 2024)",
+      "tier_system_used": "GOLD only — vitamins tend to be single-tier, not in a 3-way comparison",
+      "category_specific_present": [
+        "Award badge if product has won awards (Super Greens GOLD: Health & Wellbeing Awards 2024)",
+        "Benefit checklist with health-outcome language",
+        "Relevant certifications where applicable"
+      ],
+      "category_specific_absent": [
+        "Consistent use of authorised claim wording (significant compliance risk in this category)",
+        "Dosage context for conditional claims"
+      ],
+      "cro_notes": "Award-winning products should display award badges. This category has the highest compliance risk — vitamin and mineral health claims are heavily regulated and the specific authorised wording matters. The agent should apply the compliance gate most strictly to this category.",
+      "data_quality_note": "Only one page observed in this category. Requires additional page scrapes to validate patterns."
+    }
+  },
+  "what_good_looks_like": {
+    "description": "Based on cross-page analysis and benchmark comparison, a high-converting PW PDP should have all of the following. This is the target state, not the current state.",
+    "must_have": [
+      "H1 is benefit-led, not product-code-led",
+      "Tier designation displayed (BLACK/GOLD/PLATINUM) if applicable — plus tier comparison table for protein/shake products",
+      "Manufacturing mention: 'Made in our own facility in Liverpool' or equivalent",
+      "Expert credential with correct regulated title (Registered Dietitian, Registered Nutritionist, or CPO accurately)",
+      "Subscription saving amount shown on PDP (not just at checkout)",
+      "Cost per serving shown explicitly",
+      "Social proof appropriate to maturity: 50+ reviews → show count; below 50 → show 500m shakes + 50k Trustpilot instead",
+      "Honest taste/experience framing — no superlative claims contradicted by reviews",
+      "FAQ with product-specific questions (not generic brand FAQ)",
+      "Compliance-safe claim wording (authorised EFSA/UK FSA language)"
+    ],
+    "should_have": [
+      "3-step how-to guide (visual, not just text)",
+      "Money-back guarantee near CTA with specific day count",
+      "Award badge if product has won an industry award",
+      "Video content (facility video from /about-us is available for any product)",
+      "Ingredient sourcing transparency (where key ingredients come from)",
+      "Clean-label statement ('what you won't find in here')",
+      "Benefit sections written as customer outcomes, not ingredient lists"
+    ],
+    "nice_to_have": [
+      "GLP-1 friendly flag if applicable",
+      "Comparison with category competitors (implicit, not named)",
+      "User-generated content or verified outcome reviews surfaced",
+      "Schema markup for FAQ and Product"
+    ]
+  },
+  "patterns_and_insights": {
+    "tier_table_as_conversion_tool": "The BLACK/GOLD/PLATINUM comparison table on protein pages is the strongest conversion asset PW has built. It simultaneously educates, justifies the premium, and helps the visitor self-select tier. It exists only on protein/shake products. Greens and supplements don't use it.",
+    "review_lag_creates_two_tiers": "Mature products (Whey Protein 360: 910 reviews) and newer products (AI Greens: 32 reviews) have fundamentally different trust architectures. The same social proof mechanic (show star rating + count) helps one and hurts the other.",
+    "site_ticker_vs_page_body": "PW's strongest proof signals (500m shakes, 50k Trustpilot) appear in a site-wide ticker. They appear in the body copy of zero product pages. A visitor who scrolls past the ticker never sees these numbers again.",
+    "360_concept_is_protein_only": "The '360 Concept' brand story (ingredient quality + bioavailability + taste + real-life use) appears on protein PDPs but not on supplements or greens. It should be adapted for other categories — it's the clearest articulation of PW's in-house approach.",
+    "kyle_crowley_title_error": "AI Greens calls Kyle Crowley 'lead nutritionist'. His actual title is CPO. This error appears on the live page. It's both factually wrong and an undersell of his role and credentials.",
+    "video_is_rare_and_valuable": "AI Greens has a video play button — this is unusual on PW PDPs. The facility video on /about-us is more valuable for trust than any product-specific video, because it shows manufacturing rather than product styling."
+  },
+  "schema_version": "pdp-standards-v2",
+  "usage_note": "Prototype public-site standards. Use as directional PDP context, not as a final internal standard. Production should validate with brand, trading, regulatory and ecommerce owners.",
+  "structured_standards": [
+    {
+      "id": "std-headline-benefit-led",
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food"
+      ],
+      "current_observation": "Many PDPs use product names or internal range codes as the primary H1.",
+      "target_standard": "H1 or immediate subheading should make product category and primary customer outcome clear without prior brand knowledge.",
+      "severity": "high",
+      "related_dimensions": [
+        "a",
+        "f"
+      ],
+      "recommended_action": "Add category and outcome language near the H1 while preserving product name."
+    },
+    {
+      "id": "std-review-maturity-proof",
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food"
+      ],
+      "current_observation": "Review count is shown regardless of volume; site-wide proof often stays in ticker/header only.",
+      "target_standard": "If product reviews are below 50, compensate with site-wide proof such as 500m shakes, 50k Trustpilot reviews, 2.5m customers, awards or expert proof near the CTA.",
+      "severity": "high",
+      "related_dimensions": [
+        "e",
+        "h"
+      ],
+      "recommended_action": "Route low-review products to a trust architecture that uses stronger aggregate proof instead of spotlighting weak product-level proof."
+    },
+    {
+      "id": "std-pw-campus-proof",
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements"
+      ],
+      "current_observation": "Manufacturing story and PW Campus proof are mostly absent from product body copy.",
+      "target_standard": "PDPs should surface PW Campus, in-house formulation/manufacturing, raw ingredient testing or traceability where relevant.",
+      "severity": "medium",
+      "related_dimensions": [
+        "c",
+        "e",
+        "k"
+      ],
+      "recommended_action": "Add a concise manufacturing proof module or facility video/still near trust or ingredient sections."
+    },
+    {
+      "id": "std-cta-value-reassurance",
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "current_observation": "Subscription saving, cost per serving and guarantee language are often absent from the PDP body or appear too late.",
+      "target_standard": "Price, saving, delivery, guarantee and per-serving value should be visible close to the purchase decision.",
+      "severity": "high",
+      "related_dimensions": [
+        "d",
+        "h",
+        "j"
+      ],
+      "recommended_action": "Add value reassurance near CTA: cost per serving, subscription saving, delivery threshold and guarantee if available."
+    },
+    {
+      "id": "std-claim-compliance-safe",
+      "category_applicability": [
+        "greens_superfood",
+        "vitamins_supplements"
+      ],
+      "current_observation": "Wellness and supplement pages contain broad health outcome language that may not match authorised claim wording.",
+      "target_standard": "Health claims should use authorised UK/EU wording tied to specific nutrients and qualifying doses.",
+      "severity": "critical",
+      "related_dimensions": [
+        "compliance",
+        "d",
+        "f"
+      ],
+      "recommended_action": "Replace broad claims with authorised nutrient-specific wording or remove them pending regulatory review."
+    },
+    {
+      "id": "std-honest-sensory-framing",
+      "category_applicability": [
+        "greens_superfood",
+        "protein_powder",
+        "snacks_bars_food"
+      ],
+      "current_observation": "Some pages use superlative taste language even where reviews indicate mixed taste or texture feedback.",
+      "target_standard": "Taste, texture and mixability claims should be honest and consistent with review evidence.",
+      "severity": "high",
+      "related_dimensions": [
+        "d",
+        "k"
+      ],
+      "recommended_action": "Use review-aligned sensory copy and practical mitigation such as mixing guidance or flavour recommendations."
+    },
+    {
+      "id": "std-tier-positioning",
+      "category_applicability": [
+        "protein_powder"
+      ],
+      "current_observation": "Protein pages use tier tables effectively; other applicable products may lack visible tier positioning.",
+      "target_standard": "Where BLACK/GOLD/PLATINUM tiers apply, show tier and comparison logic clearly enough for self-selection.",
+      "severity": "medium",
+      "related_dimensions": [
+        "c",
+        "h"
+      ],
+      "recommended_action": "Display tier badge and comparison context near product intro or value section."
+    },
+    {
+      "id": "std-product-specific-faq-schema",
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "current_observation": "FAQ content is commonly present, but FAQ schema may be missing and questions vary in specificity.",
+      "target_standard": "FAQs should answer product-specific objections and be marked up with FAQPage schema where appropriate.",
+      "severity": "medium",
+      "related_dimensions": [
+        "f",
+        "h"
+      ],
+      "recommended_action": "Convert existing FAQ content into conversational product-specific questions and add schema markup."
+    }
+  ]
+}

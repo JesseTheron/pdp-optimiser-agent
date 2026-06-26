@@ -1,0 +1,85 @@
+{
+  "dimension_id": "a",
+  "name": "Headline Clarity",
+  "weight": 6,
+  "pw_context": "PW's headline failure mode is internal naming: 'AI Greens' tells a first-time visitor nothing about what the product does, who it's for, or why they'd want it. 'AI' is not a consumer-facing term. The benefit (daily greens, energy, micronutrient cover) does not appear in the H1. Compare AG1: 'The Nutritional Powerhouse That Supports Healthy Aging' — outcome first, product second, target implied. PW has the product substance but leads with a product code.",
+  "criteria": [
+    {
+      "criterion": "Product name is descriptive — a first-time visitor understands the product category without prior knowledge",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check H1. A name like 'AI Greens' requires prior knowledge of what 'AI' stands for in this context. A name like 'Super Greens Powder' or 'Daily Greens Formula' is self-describing. Score NOT_MET if the product name is an internal code, abbreviation, or version number that gives no category information.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Primary outcome stated above fold — not an ingredient, not a format",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check H1 and first visible sub-heading for benefit/outcome language. An outcome is what the customer experiences: 'supports daily energy', 'covers your micronutrient bases', 'boosts immunity'. An ingredient is not an outcome: '69 hand-selected ingredients' tells the visitor nothing about what happens to them.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "No jargon requiring prior product knowledge or nutrition expertise to decode",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Scan H1, tagline, and first visible sub-heading for unexplained abbreviations (AI, KSM-66, ATP), version numbers, or internal range codes. These are invisible barriers to first-time visitors.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "First-time visitor can determine within 5 seconds whether this product is for them",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check above-fold copy for a target customer signal or use-case statement. 'For athletes who want...' or 'If you struggle to hit your 5-a-day...' or 'Designed for busy people who...' score MET. A page with only a product name and a strapline gives no audience signal — score NOT_MET.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "AG1 benchmark: 'The Nutritional Powerhouse That Supports Healthy Aging' — outcome first, product second, target implied. Ritual: 'Essential for Women'. Neither uses ingredient-led or formula-version-led headlines. PW's own strongest copy ('No third-party this or faceless that') is on a sub-page, not a PDP. The H1 is the highest-value text real estate on the page — PW's current practice of using product range codes as H1s is a direct conversion cost.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "dimension_id": "e",
+  "name": "Trust Signals",
+  "weight": 8,
+  "pw_context": "PW has a 3-month manual review publication lag. This explains why newer products show very low on-page review counts despite active sales. The standard Amazon-style mechanic (show star rating + review count prominently) actively backfires below ~50 reviews — a visitor seeing 3 reviews on a £49 product thinks 'low popularity', not 'highly rated'. PW has stronger site-wide proof signals that should substitute when on-page count is low: 50,000 Trustpilot reviews (rated Excellent), 500 million shakes sold, 2.5 million customers, 50+ industry awards. The agent must distinguish between trust signals that help and trust signals that hurt at this product's current review maturity.",
+  "criteria": [
+    {
+      "criterion": "Review count display appropriate to the product's social proof maturity",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check review_count from extraction. If >= 50: showing the count is a positive trust signal — score MET if count is visible. If < 50: showing a low count is a trust risk, not a trust signal. Score MET only if the page HIDES the count OR substitutes site-wide social proof (500m shakes, 50k Trustpilot, 2.5m customers). Score NOT_MET if a count below 50 is displayed prominently with no compensating site-wide signal.",
+      "evidence_source": [
+        "page_data",
+        "review_analysis"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Site-wide social proof present when on-page review count is below credibility threshold",
+      "type": "binary",
+      "points": 2,
+      "assessment": "If review_count < 50: check body_text for '500 million', '500m shakes', '50,000 Trustpilot', '2.5 million customers', or equivalent site-wide volume metrics. These are stronger proof signals than a low review count. If present: MET. If absent and review count is low: NOT_MET — recommend surfacing one of these figures near the CTA to compensate for thin on-page social proof.",
+      "evidence_source": [
+        "page_data",
+        "review_analysis",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Third-party certifications present (Informed Sport, NSF, GMP, etc.) — not self-certified",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check body_text and image context for named third-party testing bodies. 'Premium quality' or 'rigorously tested' without a named certifier is self-certification — it scores NOT_MET. Informed Sport logo, NSF certification, GMP accreditation, or ISO certification all score MET.",
+      "evidence_source": [
+        "page_data",
+        "image_urls",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Expert endorsement tied to verifiable credentials, not just a name and quote",
+      "type": "binary",
+      "points": 2,
+      "assessment": "If an expert is quoted, check that their credential is stated with regulatory precision. 'Registered Dietitian' (Amber Woodhouse) and 'Registered Nutritionist' (Rob Hobson) are regulated UK titles — meaningful and verifiable. 'Nutritionist', 'health expert', 'our lead nutritionist' are not regulated and carry significantly less trust weight. Kyle Crowley's actual title is Chief Product Officer (CPO) — if the page calls him 'lead nutritionist', flag as both an inaccuracy and a missed credibility opportunity. Score PARTIALLY_MET if credentials present but imprecise; NOT_MET if no credential stated.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Manufacturing quality claim backed by something concrete and verifiable",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check body_text for a specific manufacturing claim: in-house production at PW Campus, full supply chain traceability, raw ingredient testing, or named quality standard. Generic 'made to the highest standards' does not score MET. Specific claims like 'made at our own facility in Liverpool' or 'we test every raw ingredient before production' score MET — these are verifiable and PW-specific.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Product-specific award or industry recognition surfaced on the page (if applicable)",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check body_text for award mentions. PW has 50+ industry awards since 2014. Check if any are relevant to this product category. AI Greens has no specific awards — Super Greens GOLD won Health & Wellbeing Awards 2024. If a relevant award exists and is not on the page, flag it as an unused credibility asset. If no relevant award exists, score N/A (treat as MET to avoid penalising absence of something that doesn't exist).",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "Trust signal conversion lift: +127% (Baymard/Yotpo). Social proof lift: +89%. Both only effective when placed correctly AND when the signal is credible for that product's maturity. AG1 shows NO user ratings on certain pages — deliberate institutional credibility strategy. PW can't fully replicate this yet (insufficient brand recognition), but the 500m shakes stat is a volume signal that outperforms any low review count. Reviews mentioning specific health outcomes generate 2.8x more conversion influence than generic positive reviews.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

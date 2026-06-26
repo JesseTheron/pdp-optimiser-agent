@@ -1,0 +1,111 @@
+{
+  "dimension_id": "k",
+  "name": "Brand Voice",
+  "weight": 6,
+  "pw_context": "PW's prototype brand voice profile is now inferred from public brand pages, Locker Room content, representative PDPs, and the local public-site PDP standards file. The strongest observed voice is direct, specific, evidence-led and commercially plain-spoken: 'No third-party this or faceless that', 'Nothing is added unless the data is there to support it', PW Campus/in-house production, 360 Innovation, and concrete proof over generic supplement claims. The failure mode is PDP copy that could belong to any brand: 'premium quality', 'powerful formula', 'natural ingredients', vague aspiration, or superlatives without proof. Production should replace or validate this inferred profile with internal tone of voice docs and marketer-approved examples.",
+  "criteria": [
+    {
+      "criterion": "PDP copy tone matches brand voice profile (direct, evidence-led, specific)",
+      "type": "qualitative",
+      "points": 2,
+      "assessment": "Compare tone_markers and pdp_voice from the brand_voice profile against body_text tone. PW's PDP voice should be direct, specific, confident without hype, and grounded in product proof. Quote specific examples of aligned and misaligned copy.",
+      "evidence_source": [
+        "brand_voice",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "PDP vocabulary aligns to PW's characteristic word/phrase set — not generic supplement language",
+      "type": "qualitative",
+      "points": 2,
+      "assessment": "Check body_text against vocabulary and pdp_voice patterns from the brand_voice profile. PW-characteristic language should include in-house production, PW Campus, specific processes, specific outcomes, category-specific PDP patterns, or the 360 Innovation framework. Flag generic supplement phrases such as 'premium quality', 'powerful formula', 'natural ingredients', 'scientifically formulated' without citation, and 'achieve your goals'.",
+      "evidence_source": [
+        "brand_voice",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "PDP claim style consistent with how PW typically substantiates claims",
+      "type": "qualitative",
+      "points": 1,
+      "assessment": "Compare claim_style and pdp_voice.proof_patterns from the brand_voice profile against claims on this page. Claims should reference data, dosages, mechanisms, ingredient rationale, manufacturing proof, or credible customer evidence. Vague wellness claims should be flagged even when they sound on-brand.",
+      "evidence_source": [
+        "brand_voice",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "PDP avoids things PW's brand voice explicitly avoids",
+      "type": "qualitative",
+      "points": 1,
+      "assessment": "Check body_text against things_they_avoid list from brand_voice profile. Common avoidance items: passive voice, corporate filler language, unsubstantiated superlatives, vague aspiration without specifics.",
+      "evidence_source": [
+        "brand_voice",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Amazon listing copy (if available) consistent with PW's DTC brand voice",
+      "type": "qualitative",
+      "points": 2,
+      "assessment": "If Amazon data is available, compare Amazon body_text against brand_voice profile. Marketplace copy for the same product often uses entirely different language — more superlative, less specific, more generic. Flag specific examples of divergence. Even from an official brand account, Amazon copy conventions push toward maximalist language that conflicts with PW's evidence-driven voice. Divergence is both a brand risk and a missed opportunity to reinforce the DTC voice.",
+      "evidence_source": [
+        "brand_voice",
+        "amazon_data",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "Brand voice consistency is a commercial trust signal, not a style preference. The target is public-PDP-derived PW voice: specific proof, ownable manufacturing advantage, category-appropriate benefit language, and no generic supplement filler. Production calibration should come from internal brand guidelines and approved copy examples.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

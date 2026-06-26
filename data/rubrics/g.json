@@ -1,0 +1,125 @@
+{
+  "dimension_id": "g",
+  "name": "Visual and Gallery Messaging",
+  "weight": 6,
+  "pw_context": "PW has a manufacturing facility walkthrough video on /about-us showing the PW Campus — staff in lab coats, blending equipment, the actual production environment. It is authentic, compelling, and un-copyable by any white-label competitor. It appears on zero PDPs. A clip or still from this video on any product page would do more for trust than copy rewriting alone. This is the single highest-leverage visual asset PW has that is currently unused at the product level.",
+  "confidence_note": "Visual assessment is significantly limited without the vision API or browser screenshot. This dimension should always carry reduced confidence when assessed from image URLs and image_count alone. Flag this clearly in every assessment. Recommend including image alt text extraction in a future version of the extractor for better coverage.",
+  "criteria": [
+    {
+      "criterion": "Hero image shows product in context or use — not just packaging on a white background",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Infer from image filenames and image_count. A filename containing 'lifestyle', 'in-use', 'person', 'gym', or similar suggests contextual photography. A filename containing the product code on white ('ai-greens-500g-unflavoured.jpg') suggests packaging shot only. Always reduce confidence on this criterion and state the limitation clearly. Score PARTIALLY_MET if evidence is ambiguous.",
+      "evidence_source": [
+        "page_data",
+        "image_urls"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Gallery sequence tells a visual story: product → use → outcome/result",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Infer from image count and filenames. With 5+ images and a mix of product/lifestyle/outcome filenames, score PARTIALLY_MET. Cannot verify sequence from URLs alone — reduce confidence and note the limitation. A gallery of 6 images all named with the same product code and variant suggests packaging-only gallery — score NOT_MET.",
+      "evidence_source": [
+        "page_data",
+        "image_urls"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Video present on page — or the PW facility video specifically recommended if absent",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check has_video field. If True: score MET. If False: score NOT_MET AND include in recommendation the specific available asset — the PW Campus walkthrough video on /about-us. This is a named, existing, authentic asset that could be embedded or linked from any PDP. 'Add a video' is a generic recommendation; 'embed the PW facility video from /about-us' is a specific, zero-production-cost recommendation.",
+      "evidence_source": [
+        "page_data",
+        "image_urls"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Trust badges and certifications visible above fold or near CTA — not only in a buried tab",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check body_text for badge/certification mentions in the early sections. Certifications in a footer or a separate 'certifications' tab are not visible at the decision moment. Check image filenames for badge images ('trustpilot', 'informed-sport', 'gmp', 'rating').",
+      "evidence_source": [
+        "page_data",
+        "review_analysis",
+        "image_urls",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Product claims reinforced visually — not stated only in copy",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check body_text and image filenames for infographic references, icon grids, or visual ingredient callouts. A text list of 69 ingredients is not a visual claim. An icon grid showing key ingredient benefits is. Ritual's ingredient transparency visualisations are the benchmark here.",
+      "evidence_source": [
+        "page_data",
+        "image_urls",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Images have descriptive alt text or descriptive filenames (SEO and accessibility)",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check image_urls for descriptive filenames versus generic codes. 'ai-greens-lifestyle-gym-500g.jpg' is descriptive. 'IMG_4829.jpg' or 'product-01.jpg' is not. Descriptive filenames contribute to image search indexing and accessibility even when alt text cannot be confirmed from source alone.",
+      "evidence_source": [
+        "page_data",
+        "image_urls"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "Images work as a second content track. A visitor who only looks at the gallery should understand what the product is, how it's used, and why it's worth buying. Failure mode: six images of the product tub from different angles — no context, no story, no human presence. PW's most valuable unused visual asset: the manufacturing facility video on /about-us. Un-copyable. Authentic. Currently invisible to every product page visitor.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

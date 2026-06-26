@@ -1,0 +1,482 @@
+{
+  "version": "2026-06-prototype-v2",
+  "note": "Human-curated prototype list. Do not interpret raw EFSA/FSA documents automatically; update this list after regulatory review. Rules marked pw_observed were identified on live public PW product pages during agent development.",
+  "rules": [
+    {
+      "pattern": "Vitamin C contributes to normal immune function",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Vitamin C contributes to the reduction of tiredness and fatigue",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Vitamin D contributes to the maintenance of normal bones",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Vitamin D contributes to the normal function of the immune system",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Iron contributes to the reduction of tiredness and fatigue",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Zinc contributes to the normal function of the immune system",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Calcium is needed for the maintenance of normal bones",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Beta-glucan contributes to the maintenance of normal blood cholesterol levels",
+      "type": "CONDITIONAL",
+      "condition": "Must state the dose: 3g per day of oat beta-glucan",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "verify_condition",
+      "source_type": "authorised_claim_conditional",
+      "evidence_required": "Must state the dose: 3g per day of oat beta-glucan"
+    },
+    {
+      "pattern": "Vitamin B6 contributes to normal homocysteine metabolism",
+      "type": "CONDITIONAL",
+      "condition": "Only permitted if product provides at least 0.2mg B6 per serving",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "verify_condition",
+      "source_type": "authorised_claim_conditional",
+      "evidence_required": "Only permitted if product provides at least 0.2mg B6 per serving"
+    },
+    {
+      "pattern": "Plant sterols help maintain normal blood cholesterol levels",
+      "type": "CONDITIONAL",
+      "condition": "Must state the intake: 1.5–2.4g per day of plant sterols; beneficial effect obtained with that daily intake",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "verify_condition",
+      "source_type": "authorised_claim_conditional",
+      "evidence_required": "Must state the intake: 1.5–2.4g per day of plant sterols; beneficial effect obtained with that daily intake"
+    },
+    {
+      "pattern": "helps cure",
+      "type": "PROHIBITED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "critical",
+      "owner": "regulatory",
+      "action": "remove_and_escalate",
+      "source_type": "prohibited_claim_pattern",
+      "evidence_required": "Escalate exact page claim to regulatory owner."
+    },
+    {
+      "pattern": "treats",
+      "type": "PROHIBITED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "Only prohibited when used as a disease treatment claim, e.g. 'treats diabetes'",
+      "risk_level": "critical",
+      "owner": "regulatory",
+      "action": "remove_and_escalate",
+      "source_type": "prohibited_claim_pattern",
+      "evidence_required": "Escalate exact page claim to regulatory owner."
+    },
+    {
+      "pattern": "prevents disease",
+      "type": "PROHIBITED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "critical",
+      "owner": "regulatory",
+      "action": "remove_and_escalate",
+      "source_type": "prohibited_claim_pattern",
+      "evidence_required": "Escalate exact page claim to regulatory owner."
+    },
+    {
+      "pattern": "reduces the risk of cancer",
+      "type": "PROHIBITED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "critical",
+      "owner": "regulatory",
+      "action": "remove_and_escalate",
+      "source_type": "prohibited_claim_pattern",
+      "evidence_required": "Escalate exact page claim to regulatory owner."
+    },
+    {
+      "pattern": "supports gut health",
+      "type": "WATCHLIST",
+      "note": "Vague — intent-dependent. Refer to human reviewer. May be acceptable if accompanied by an authorised specific claim.",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence."
+    },
+    {
+      "pattern": "boosts energy",
+      "type": "WATCHLIST",
+      "note": "Non-specific energy claim not authorised under EFSA/FSA. Acceptable only when qualified by an authorised nutrient claim (e.g. 'Vitamin B12 contributes to normal energy-yielding metabolism').",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence.",
+      "suggested_rewrite": "Qualify with an authorised nutrient claim such as 'Vitamin B12 contributes to normal energy-yielding metabolism' if dose qualifies."
+    },
+    {
+      "pattern": "detox",
+      "type": "WATCHLIST",
+      "note": "Detoxification claims are not authorised. Flag for human review — may require removal or rewording.",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence.",
+      "suggested_rewrite": "Remove or replace with a specific authorised claim; avoid detoxification language."
+    },
+    {
+      "pattern": "172 health benefits",
+      "type": "POTENTIAL_BREACH",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "pw_observed": true,
+      "observed_on": "AI Greens PDP",
+      "note": "Unsubstantiated aggregate claim. No authorised claim permits a blanket count of health benefits without individual substantiation for each. High risk — escalate to regulatory team. Either remove the count or substantiate each claim individually against the authorised list.",
+      "risk_level": "high",
+      "owner": "regulatory",
+      "action": "rewrite_or_remove",
+      "source_type": "pw_observed_or_unmatched_claim",
+      "evidence_required": "Regulatory owner must confirm authorised wording, nutrient and dose before publishing.",
+      "suggested_rewrite": "Remove the aggregate count or substantiate each individual claim against the authorised claim list."
+    },
+    {
+      "pattern": "boosts gut health",
+      "type": "POTENTIAL_BREACH",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "pw_observed": true,
+      "observed_on": "AI Greens PDP",
+      "note": "'Boost' is not authorised language under EFSA/UK FSA. 'Supports gut health' is on the WATCHLIST; 'boosts gut health' is a stronger unsubstantiated claim. Flag for removal or replacement with an authorised equivalent (e.g. 'Lactobacillus acidophilus contributes to normal gut microflora' — if strain-specific data supports it).",
+      "risk_level": "high",
+      "owner": "regulatory",
+      "action": "rewrite_or_remove",
+      "source_type": "pw_observed_or_unmatched_claim",
+      "evidence_required": "Regulatory owner must confirm authorised wording, nutrient and dose before publishing.",
+      "suggested_rewrite": "Replace with an authorised nutrient/strain-specific claim only if the product contains the relevant ingredient at the required dose."
+    },
+    {
+      "pattern": "enhancing focus and mental clarity",
+      "type": "POTENTIAL_BREACH",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "pw_observed": true,
+      "observed_on": "AI Greens PDP",
+      "note": "Cognitive function claims require specific EFSA-authorised wording tied to a specific nutrient at a specific dose. Generic 'enhancing focus and mental clarity' is not authorised. Authorised cognitive alternatives include: 'Pantothenic acid contributes to normal mental performance', 'Iodine contributes to normal cognitive function'. Claim must be rewritten to match authorised wording and reference the relevant nutrient at the required dose.",
+      "risk_level": "high",
+      "owner": "regulatory",
+      "action": "rewrite_or_remove",
+      "source_type": "pw_observed_or_unmatched_claim",
+      "evidence_required": "Regulatory owner must confirm authorised wording, nutrient and dose before publishing.",
+      "suggested_rewrite": "Use authorised wording such as 'Pantothenic acid contributes to normal mental performance' or 'Iodine contributes to normal cognitive function' only if nutrient and dose qualify."
+    },
+    {
+      "pattern": "strengthen your body's natural defences",
+      "type": "POTENTIAL_BREACH",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "pw_observed": true,
+      "observed_on": "AI Greens PDP",
+      "note": "Immune system claims are heavily regulated post-Brexit. The authorised UK/EU wording requires a specific nutrient: e.g. 'Vitamin C contributes to the normal function of the immune system', 'Zinc contributes to the normal function of the immune system'. Generic 'strengthen your body's natural defences' without a named nutrient is not authorised. Recommend replacing with the nutrient-specific authorised claim.",
+      "risk_level": "high",
+      "owner": "regulatory",
+      "action": "rewrite_or_remove",
+      "source_type": "pw_observed_or_unmatched_claim",
+      "evidence_required": "Regulatory owner must confirm authorised wording, nutrient and dose before publishing.",
+      "suggested_rewrite": "Use authorised wording such as 'Vitamin C contributes to the normal function of the immune system' only if nutrient and dose qualify."
+    },
+    {
+      "pattern": "supports digestive enzymes",
+      "type": "WATCHLIST",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "pw_observed": true,
+      "observed_on": "AI Greens PDP",
+      "note": "Calcium and the normal function of digestive enzymes is an authorised claim under EFSA Regulation 432/2012 — but only for calcium, and only with the authorised wording. If the claim references calcium specifically and uses authorised wording, it may be PERMITTED. If it is a generic enzyme claim without a named nutrient, it is not authorised. Refer to human reviewer to confirm nutrient and dose context on the page.",
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence.",
+      "suggested_rewrite": "Use the authorised calcium wording only if calcium and dose qualify: 'Calcium contributes to the normal function of digestive enzymes'."
+    },
+    {
+      "pattern": "incredible taste",
+      "type": "WATCHLIST",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "pw_observed": true,
+      "observed_on": "AI Greens PDP",
+      "note": "Taste claims are generally not regulated for compliance. However, this specific claim creates a brand integrity risk: AI Greens reviews on the PW site and Amazon describe the taste as earthy, strong, or unpleasant. A claim of 'incredible taste' that directly contradicts published customer reviews is a trading standards and ASA risk under UK CAP Code rules on misleading advertising. Flag for brand review, not regulatory review.",
+      "risk_level": "medium",
+      "owner": "brand",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence.",
+      "suggested_rewrite": "Use honest taste framing supported by reviews, e.g. strong/earthy taste plus mixing suggestions."
+    },
+    {
+      "pattern": "prevents",
+      "type": "WATCHLIST",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "Disease prevention claims (e.g. 'prevents heart disease', 'prevents cancer') are PROHIBITED. 'Prevents' in a general sense (e.g. 'prevents waste') is not a health claim. Assess context before classifying. If used with a health or disease context, classify as PROHIBITED.",
+      "risk_level": "medium",
+      "owner": "regulatory",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence."
+    },
+    {
+      "pattern": "clinically proven",
+      "type": "WATCHLIST",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "Implied clinical efficacy. Requires specific study citations, methodology, and conditions. Generic use without substantiation is likely to breach ASA CAP Code rules on substantiation. Flag for human review.",
+      "risk_level": "medium",
+      "owner": "marketing",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence."
+    },
+    {
+      "pattern": "scientifically proven",
+      "type": "WATCHLIST",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "Same risk as 'clinically proven'. Flag for human review and request substantiation evidence.",
+      "risk_level": "medium",
+      "owner": "marketing",
+      "action": "review_or_rewrite",
+      "source_type": "watchlist_context_sensitive",
+      "evidence_required": "Human review of page context and substantiation evidence."
+    },
+    {
+      "pattern": "Magnesium contributes to a reduction of tiredness and fatigue",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "EFSA-authorised claim. Magnesium must be present at a meaningful level per serving.",
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Vitamin B12 contributes to normal energy-yielding metabolism",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Vitamin B12 contributes to the reduction of tiredness and fatigue",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Vitamin C contributes to the protection of cells from oxidative stress",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Zinc contributes to the protection of cells from oxidative stress",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Pantothenic acid contributes to normal mental performance",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "Authorised cognitive claim. Useful alternative to unsubstantiated 'focus and mental clarity' language.",
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    },
+    {
+      "pattern": "Iodine contributes to normal cognitive function",
+      "type": "PERMITTED",
+      "market": [
+        "UK",
+        "EU"
+      ],
+      "note": "Authorised cognitive claim. Alternative to unsubstantiated 'focus and mental clarity' language.",
+      "risk_level": "low",
+      "owner": "regulatory",
+      "action": "allow_if_wording_matches",
+      "source_type": "authorised_claim",
+      "evidence_required": "Confirm nutrient and qualifying dose where applicable."
+    }
+  ],
+  "schema_version": "compliance-rules-v2",
+  "classification_policy": {
+    "PERMITTED": "Allowed if wording and nutrient/dose context match the authorised claim.",
+    "CONDITIONAL": "Allowed only if stated condition is verified on the page.",
+    "WATCHLIST": "Non-blocking review item. Usually ASA/CAP, brand integrity, or context-sensitive regulatory risk.",
+    "POTENTIAL_BREACH": "Regulatory review required. Does not halt prototype pipeline unless upgraded by human reviewer.",
+    "PROHIBITED": "Hard block. Halt pipeline and escalate to regulatory owner."
+  }
+}

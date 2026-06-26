@@ -1,0 +1,118 @@
+{
+  "dimension_id": "c",
+  "name": "Product Positioning",
+  "weight": 6,
+  "pw_context": "PW's greatest structural advantage — brand + manufacturer + retailer + fulfilment under one roof — is confirmed in the founder's own words and absent from most PDPs. The /why-protein-works page has the right copy ('No third-party this or faceless that'). It lives where most visitors never go. The agent's job is to surface this gap specifically, not generically.",
+  "criteria": [
+    {
+      "criterion": "Specific use case or target customer stated anywhere on the page",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check for 'designed for', 'ideal for', 'for athletes who', or equivalent targeting language. A page that doesn't answer 'is this for me' forces the visitor to decide alone.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "PW's in-house manufacturing advantage communicated — specifically, not generically",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check for mentions of the PW Campus, Liverpool facility, in-house manufacture, or supply chain traceability. Generic 'quality' language does not count. Specific claims like 'made in our own facility' or 'full traceability from ingredient to delivery' do count. Note: a manufacturing facility walkthrough video exists on /about-us and is available to embed on any PDP.",
+      "evidence_source": [
+        "page_data",
+        "image_urls",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Reason to choose PW over a named or implied alternative",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check for differentiator language — what only PW can credibly say. Acceptable: reference to in-house manufacturing, 500m shakes sold, 50,000 Trustpilot reviews, named expert credentials. Not acceptable: generic 'premium quality' or 'best ingredients' claims any brand can make.",
+      "evidence_source": [
+        "page_data",
+        "review_analysis",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Reason to buy direct from PW rather than via Amazon or Holland & Barrett",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check for DTC-specific value: subscription savings, loyalty programme, exclusive flavours, direct customer service, or price-match guarantee. If this product is available on Amazon, the PDP must answer 'why buy here' or it is leaking customers.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Product tier (BLACK / GOLD / PLATINUM Innovation) displayed if applicable",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check the tier field from extraction and body_text for tier language. PW's three-tier system is a genuine quality positioning signal. AI Greens has NO tier designation — flag this as a positioning gap. Products with a tier should display it visibly. Products without a tier should be flagged for tier assignment consideration.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Named expert credentials stated accurately and specifically",
+      "type": "binary",
+      "points": 1,
+      "assessment": "If a team member is quoted or named, check that their actual title is used. Kyle Crowley is Chief Product Officer (CPO) — not 'lead nutritionist' as the AI Greens PDP states. Amber Woodhouse is a Registered Dietitian (regulated UK title). Rob Hobson is a Registered Nutritionist (regulated UK title). Inaccurate or undersold titles waste credibility. 'Registered Dietitian' outperforms 'nutritionist' in consumer trust research.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "The /why-protein-works page contains PW's clearest positioning copy: 'Unlike so many brands these days, we love keeping things close and doing everything in-house. No third-party this or faceless that. From product idea to shipping your order, our teams oversee every step of the way.' This copy is more conversion-relevant than anything currently on the AI Greens PDP. The right recommendation is always specific: quote the gap, name the asset that addresses it, describe the change.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

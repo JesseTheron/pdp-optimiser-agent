@@ -1,0 +1,153 @@
+{
+  "dimension_id": "f",
+  "name": "SEO and AEO Opportunities",
+  "weight": 8,
+  "pw_context": "AEO (Answer Engine Optimisation) is increasingly important: when someone asks Perplexity, ChatGPT, or Google AI Overviews 'what is the best greens powder for gut health', the answer pulls from pages with clear, quotable, structured content. Pages that bury answers in marketing prose will not be cited. Schema markup, standalone-sentence claims, and FAQ sections are the structural signals that get pages into AI answer results. PW's greens PDPs currently have no FAQ schema, bury claims mid-paragraph, and use H2s as marketing slogans rather than content hierarchy markers.",
+  "criteria": [
+    {
+      "criterion": "Page title contains primary search term beyond just the product name",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check meta_title for category keyword (e.g. 'greens powder', 'greens supplement', 'daily greens') alongside the product name and brand. A meta_title of 'AI Greens | The Protein Works' gives no category signal to search engines. 'AI Greens Superfood Powder | Daily Greens Supplement | The Protein Works' scores MET.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "snacks_bars_food"
+      ],
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "H1 aligned to natural search language — not a marketing strapline",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check H1 for alignment to how someone would actually search for this product. 'AI Greens' scores NOT_MET — no one searches for it by this name unless they already know it. 'AI Greens — Advanced Daily Greens Powder' or 'AI Greens Superfood Supplement' would score MET by adding the searchable category term.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood",
+        "snacks_bars_food"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "H2/H3 structure creates a scannable, meaningful hierarchy (not decorative slogans)",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check h2s list. H2s that are marketing slogans ('Fuel Your Potential', 'Unlock Your Best Self') provide no SEO or AEO value and no scan value. H2s that are content markers ('What's in AI Greens', 'How to Take AI Greens', 'AI Greens FAQ', 'Ingredients and Dosages') do. Score NOT_MET if majority of H2s are slogans with no content-category signal.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Schema.org Product markup present in source",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check has_schema field and schema_types for 'Product'. Absence of Product schema means Google cannot reliably extract price, rating, and availability for rich results — a direct SEO loss.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Page contains a direct, quotable, standalone answer to 'what is [product] for'",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check first 300 words of body_text for a standalone sentence that directly answers the core product question. 'AI Greens is a daily greens supplement providing 69 hand-selected superfoods in one serving' scores MET. An answer buried mid-paragraph after three sentences of brand story scores NOT_MET. AI answer engines extract standalone sentences, not paragraph summaries.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood",
+        "snacks_bars_food"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "FAQ section present with conversational question format",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check has_faq and body_text for Q&A formatted content. Questions must be phrased as a user would ask them ('How many servings per bag', 'Is AI Greens vegan') not as content labels ('Serving information', 'Dietary suitability').",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood"
+      ],
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "FAQ schema markup present",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check schema_types for 'FAQPage'. FAQ content without schema is invisible to AI answer engines. This is a quick technical win — the content may already exist, it just needs the markup.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": true
+    },
+    {
+      "criterion": "Key claims stated as standalone sentences extractable without context",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check claims list from extraction. Claims should be standalone: 'AI Greens contains 69 superfood ingredients in one daily serving' is extractable. 'With our incredible blend of...' is not. If the majority of claims require surrounding sentence context to make sense, score NOT_MET.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "greens_superfood",
+        "snacks_bars_food"
+      ],
+      "deterministic_candidate": false
+    },
+    {
+      "criterion": "Entity clarity: product name, brand, category unambiguous for AI extraction",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check whether the page makes it clear what the product is, who makes it, and what category it belongs to — in the first 100 words. AI systems extracting entity data need explicit signals. 'AI Greens by The Protein Works is a daily superfood greens powder' in the opening gives full entity context. A page that assumes the reader already knows the brand and category provides no entity signals.",
+      "evidence_source": [
+        "body_text"
+      ],
+      "category_applicability": [
+        "snacks_bars_food"
+      ],
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "AEO failure mode: all key claims buried in paragraph copy, no FAQ, no direct answer to obvious questions. AI answer engines skip the page. SEO failure mode: product name only in title and H1, no category terms, no schema. A crawler and a human both struggle to understand the product. PW's current pages typically fall into both failure modes simultaneously — marketing slogans as H2s, claims buried mid-paragraph, FAQ present but without schema markup.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  }
+}

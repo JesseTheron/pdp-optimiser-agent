@@ -1,0 +1,153 @@
+{
+  "dimension_id": "j",
+  "name": "Channel Comparison",
+  "weight": 8,
+  "pw_context": "PW sells on Amazon UK via an official brand store (amazon.co.uk/stores/ProteinWorks). PW's 3-month review publication lag means Amazon review counts routinely exceed PW site counts for the same product — not because Amazon customers are more satisfied, but because the pipeline is faster. This distinction matters: the agent should not interpret the Amazon review gap as a product quality signal without also noting the publication lag as a likely contributing factor. If the PW PDP doesn't explicitly answer 'why buy direct', customers who find the product on both channels will choose Amazon: lower friction, Prime delivery, higher review volume.",
+  "criteria": [
+    {
+      "criterion": "Amazon price vs PW DTC price: is the direct price competitive or more expensive",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Compare price fields from Amazon scrape and PW page extraction. If DTC price is higher, the PDP must justify the premium explicitly — or the channel is leaking price-sensitive customers. If DTC is equal or cheaper, score MET. If Amazon data unavailable, note partial result.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": true,
+      "data_unavailable_policy": "If amazon_data is unavailable, return PARTIALLY_MET with evidence '[not found on page]' and explain that production needs a SKU/ASIN map or Amazon Selling Partner API feed. Do not invent Amazon price, rating, reviews or A+ content."
+    },
+    {
+      "criterion": "Amazon review count vs PW review count: what is the social proof gap",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Compare review_count between channels. A large gap is a structural DTC disadvantage. Note: PW's 3-month review publication lag is a documented contributing factor — the gap may not reflect true satisfaction divergence. If Amazon count significantly exceeds PW count, flag both the gap AND the publication lag as context. Check social_proof_extras before recommending Trustpilot proof: if Trustpilot already appears only in a sitewide banner or below-fold/widget location, recommend repeating it near the product star rating or CTA; if it is absent, recommend surfacing it on the PDP. Do not state that Trustpilot proof is missing when social_proof_extras.trustpilot_present is true.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": true,
+      "data_unavailable_policy": "If amazon_data is unavailable, return PARTIALLY_MET with evidence '[not found on page]' and explain that production needs a SKU/ASIN map or Amazon Selling Partner API feed. Do not invent Amazon price, rating, reviews or A+ content."
+    },
+    {
+      "criterion": "Amazon star rating vs PW site rating: consistent or diverging",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Compare star_rating between channels. Significant divergence (>0.5 stars) is a product quality or review curation signal worth investigating. Minor divergence (<0.3 stars) is normal variance. If Amazon is higher rated, flag for brand team review.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": true,
+      "data_unavailable_policy": "If amazon_data is unavailable, return PARTIALLY_MET with evidence '[not found on page]' and explain that production needs a SKU/ASIN map or Amazon Selling Partner API feed. Do not invent Amazon price, rating, reviews or A+ content."
+    },
+    {
+      "criterion": "Amazon A+ content structure vs PW PDP structure: which is clearer",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Compare body_text length, h2s count, and content structure from Amazon scrape against PW page. If Amazon A+ content is better structured or more informative than the PW PDP — which is not uncommon given how much Amazon invests in A+ content templates — flag the investment imbalance as a business problem. The brand is investing more in the reseller channel than its own DTC page.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false,
+      "data_unavailable_policy": "If amazon_data is unavailable, return PARTIALLY_MET with evidence '[not found on page]' and explain that production needs a SKU/ASIN map or Amazon Selling Partner API feed. Do not invent Amazon price, rating, reviews or A+ content."
+    },
+    {
+      "criterion": "Amazon listing copy consistent with PW's DTC brand voice",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Pass Amazon body_text through brand voice consistency check against the brand_voice profile. Marketplace copy frequently uses generic supplement language ('premium quality', 'great results', 'scientifically formulated') that sounds nothing like PW's DTC tone. Off-brand Amazon copy is both a brand consistency risk and a missed opportunity to reinforce the DTC voice across channels.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false,
+      "data_unavailable_policy": "If amazon_data is unavailable, return PARTIALLY_MET with evidence '[not found on page]' and explain that production needs a SKU/ASIN map or Amazon Selling Partner API feed. Do not invent Amazon price, rating, reviews or A+ content."
+    },
+    {
+      "criterion": "PW PDP explicitly states a reason to buy direct (not just available to buy)",
+      "type": "binary",
+      "points": 2,
+      "assessment": "Check body_text for an explicit DTC value proposition: subscription savings, loyalty programme, exclusive flavours, direct access to nutrition team, better customer service, or price guarantee. A page that just sells the product without answering 'why buy here instead of Amazon' is leaving this question for the visitor to answer alone — usually by choosing the higher-review, Prime-eligible option.",
+      "evidence_source": [
+        "amazon_data",
+        "page_data"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "confidence_cap": 0.65,
+      "deterministic_candidate": false,
+      "data_unavailable_policy": "If amazon_data is unavailable, return PARTIALLY_MET with evidence '[not found on page]' and explain that production needs a SKU/ASIN map or Amazon Selling Partner API feed. Do not invent Amazon price, rating, reviews or A+ content."
+    },
+    {
+      "criterion": "DTC-exclusive benefits surfaced on PDP: loyalty, subscription, exclusive products, direct service",
+      "type": "binary",
+      "points": 1,
+      "assessment": "Check for explicit mentions of benefits only available via direct purchase. Subscription saving is the most actionable — PW offers it but typically only surfaces the saving at checkout, not on the PDP.",
+      "evidence_source": [
+        "page_data",
+        "body_text"
+      ],
+      "category_applicability": [
+        "protein_powder",
+        "greens_superfood",
+        "vitamins_supplements",
+        "snacks_bars_food",
+        "accessories"
+      ],
+      "deterministic_candidate": false
+    }
+  ],
+  "benchmark_note": "Channel comparison is strategically important but prototype marketplace scraping is best-effort. If Amazon data is unavailable, the actionable DTC recommendation is still valid: the PDP should answer 'why buy direct' with subscription value, loyalty, exclusive flavours, direct service, Trustpilot proof or price/value reassurance. Production should use a canonical PW SKU/ASIN marketplace map rather than search scraping.",
+  "schema_version": "2026-06-rubric-v2",
+  "rubric_metadata": {
+    "evidence_required": true,
+    "supports_category_applicability": true,
+    "supports_confidence_caps": true,
+    "scoring_policy": "MET = full points, PARTIALLY_MET = half points, NOT_MET = 0; confidence caps reduce routing confidence, not rubric score."
+  },
+  "data_quality_note": "Prototype Amazon data comes from a public search scrape and may be rate-limited, blocked, mismatched, or unavailable. If amazon_data.available is false, do not fail the whole dimension. Mark Amazon-dependent criteria PARTIALLY_MET, reduce confidence using confidence_cap, and focus recommendations on production integration: SKU/ASIN mapping or Amazon Selling Partner API."
+}
